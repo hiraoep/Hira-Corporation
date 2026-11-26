@@ -1,64 +1,73 @@
 # Go live on Cloudflare — hiraoep.com
 
-## A) Push code to GitHub (`hiraoep/Hira-Corporation`)
+## Fast path (already started for you)
 
-From a machine logged into the **hiraoep** GitHub account:
+The site was deployed to a **temporary Cloudflare Worker**. You must claim it within **60 minutes** or it expires.
+
+1. Open the **Claim URL** (from the agent message / chat)
+2. Sign in with the **same Cloudflare account** that owns `hiraoep.com`
+3. Complete the claim prompts
+
+After claim:
+
+1. Dashboard → **Workers & Pages** → worker **`hiraoep`**
+2. **Settings → Domains & Routes → Add** → Custom Domain → `hiraoep.com` (and `www` if needed)
+3. Turn off **GitHub Pages** custom domain on the empty repo (it currently breaks DNS with error 522)
+
+Preview (temporary, may show a Cloudflare browser check):  
+https://hiraoep.congruous-runner.workers.dev
+
+---
+
+## Push code to GitHub (`hiraoep/Hira-Corporation`)
+
+This environment cannot push to the `hiraoep` GitHub account (no login for that user).
+
+### Option 1 — Upload ZIP (easiest)
+
+1. Download [hiraoep-site-source.zip](/opt/cursor/artifacts/hiraoep-site-source.zip)
+2. On GitHub → `hiraoep/Hira-Corporation` → **Add file → Upload files**
+3. Upload and commit to `main`
+
+### Option 2 — Git from your PC
 
 ```bash
-git clone <this-project-or-download-zip>
-cd Hira-Corporation   # or your folder with the site
-git remote add origin https://github.com/hiraoep/Hira-Corporation.git
+# unzip hiraoep-site-source.zip into a folder, then:
+cd <folder>
+git init
+git add .
+git commit -m "Initial Hira Corporation website"
 git branch -M main
+git remote add origin https://github.com/hiraoep/Hira-Corporation.git
 git push -u origin main
 ```
 
-Or in GitHub Desktop / Cursor: push this repo to `https://github.com/hiraoep/Hira-Corporation`.
+Also: **GitHub → Settings → Pages → remove custom domain / disable Pages**.  
+Hosting should be Cloudflare Workers/Pages only.
 
 ---
 
-## B) Connect Cloudflare Pages (recommended)
+## Alternative: Cloudflare Pages from Git
 
-1. Open [Workers & Pages](https://dash.cloudflare.com/?to=/:account/workers-and-pages)
-2. **Create** → **Pages** → **Connect to Git**
-3. Authorize GitHub → select **`hiraoep/Hira-Corporation`**
-4. Build settings:
+After the repo has code:
 
-| Setting | Value |
-| --- | --- |
-| Framework preset | Vite |
-| Build command | `npm run build` |
-| Build output directory | `dist` |
-| Root directory | `/` |
-| Node version | `20` |
+1. [Workers & Pages](https://dash.cloudflare.com/?to=/:account/workers-and-pages) → **Create** → **Pages** → **Connect to Git**
+2. Select **`hiraoep/Hira-Corporation`**
+3. Build: `npm run build` · Output: `dist` · Node: `20`
+4. Custom domains → add `hiraoep.com`
 
-5. **Save and Deploy**
+For SPA routing on Pages, add `public/_redirects` with:
 
----
-
-## C) Attach domain `hiraoep.com`
-
-1. Open your Pages project → **Custom domains** → **Set up a domain**
-2. Enter `hiraoep.com` (and optionally `www.hiraoep.com`)
-3. Because the domain is already on Cloudflare, DNS is created automatically
-4. Wait until status is **Active**
-
-Recommended DNS (Cloudflare usually adds these):
-
-- `hiraoep.com` → Pages (proxied)
-- `www` → CNAME to your `*.pages.dev` hostname (proxied)
-
----
-
-## Alternative: Direct Upload (no Git yet)
-
-1. Run `npm run build` locally
-2. Dashboard → Pages → **Upload assets** / Drag and drop the `dist` folder
-3. Project name: `hiraoep`
-4. Then attach `hiraoep.com` as in step C
-
-Or with Wrangler (needs API token):
-
-```bash
-npx wrangler login
-npm run deploy
 ```
+/*    /index.html   200
+```
+
+(Workers SPA uses `not_found_handling` in `wrangler.toml` instead.)
+
+---
+
+## Direct Upload (Pages, no Git)
+
+1. Download [hiraoep-pages-dist.zip](/opt/cursor/artifacts/hiraoep-pages-dist.zip)
+2. Unzip → Dashboard → Pages → **Upload assets** → project `hiraoep`
+3. Attach `hiraoep.com`

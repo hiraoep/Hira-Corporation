@@ -33,12 +33,14 @@ npm install
 npm run dev
 ```
 
-## Cloudflare Pages
+## Deploy (Cloudflare Workers)
 
-| Setting | Value |
-| --- | --- |
-| Build command | `npm run build` |
-| Output directory | `dist` |
-| Node | `20` |
+```bash
+npm run build
+npx wrangler login   # once, on your machine
+npm run deploy
+```
 
-SPA routing uses `public/_redirects`.
+Then attach custom domain `hiraoep.com` on the Worker in the Cloudflare dashboard.
+
+See `DEPLOY.md` for GitHub + domain steps.

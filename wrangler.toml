@@ -1,4 +1,7 @@
-# Cloudflare Pages / Workers static site for Hira Corporation
+# Hira Corporation — Cloudflare Workers (static assets / SPA)
 name = "hiraoep"
 compatibility_date = "2025-11-26"
-pages_build_output_dir = "dist"
+
+[assets]
+directory = "./dist"
+not_found_handling = "single-page-application"
