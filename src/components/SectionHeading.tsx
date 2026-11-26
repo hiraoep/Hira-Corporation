@@ -25,7 +25,7 @@ export function SectionHeading({
         </p>
       )}
       <h2
-        className={`mt-3 font-heading text-[32px] font-extrabold uppercase leading-tight tracking-tight md:text-[42px] ${
+        className={`mt-3 font-heading text-[32px] font-bold leading-tight tracking-tight md:text-[42px] ${
           light ? 'text-white' : 'text-navy'
         }`}
       >
