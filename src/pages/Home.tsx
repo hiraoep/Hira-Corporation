@@ -68,8 +68,8 @@ export function Home() {
                     alt=""
                     className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
                   />
-                  <div className="absolute inset-0 bg-navy/45" />
-                  <p className="absolute left-4 top-4 text-[11px] font-semibold uppercase tracking-[0.16em] text-gold">
+                  <div className="absolute inset-0 bg-gradient-to-t from-navy/80 via-navy/45 to-navy/55" />
+                  <p className="absolute left-4 top-4 rounded-full bg-navy/70 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-gold backdrop-blur-sm">
                     {path.subtitle}
                   </p>
                 </div>
