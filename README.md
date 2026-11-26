@@ -1,14 +1,29 @@
-# Hira Corporation Website
+# Hira Corporation — OEP Website
 
-Official marketing website for **Hira Corporation** — a multi-page React site ready for **Cloudflare Pages** (free plan) and a custom domain purchased through Cloudflare.
+Official website for **Hira Corporation**, a Government of Pakistan licensed **Overseas Employment Promoter (OEP #1061/RWP)**.
+
+## Official BEOE details
+
+| Field | Value |
+| --- | --- |
+| Licence title | Hira Corporation |
+| Licence no. | 1061 / RWP |
+| Proprietor | Muhammad Asghar |
+| Status | Valid |
+| Expiry | 31 December 2028 |
+| Head office | Office No. 10-A, 1st Floor, Al-Falah Askaria, Committee Chowk, Rawalpindi, Punjab |
+| Phone | 051-5960641 |
+
+Verify on the [BEOE OEP list](https://beoe.gov.pk/list-of-oeps).
 
 ## Pages
 
-- `/` — Home
-- `/about` — Company story, timeline, leadership
-- `/services` — Venture building, operations, technology, growth
-- `/work` — Selected case studies
-- `/contact` — Contact details + inquiry form
+- `/` — Home (licence, services, process, jobs)
+- `/about` — Company & BEOE licence table
+- `/services` — Industrial, domestic, visa, attestation
+- `/jobs` — Openings
+- `/submit-cv` — Candidate inquiry form
+- `/contact` — Employer contact
 
 ## Local development
 
@@ -17,75 +32,21 @@ npm install
 npm run dev
 ```
 
-Open the URL printed by Vite (default `http://127.0.0.1:3847`).
-
 ```bash
-npm run build    # production build → dist/
-npm run preview  # preview the production build
+npm run build
+npm run preview
 ```
 
-## Deploy to Cloudflare Pages (recommended)
-
-### 1. Put this code on your GitHub repo
-
-This agent cannot push to `hiraoep/Hira-Corporation` (that account is not connected to Cursor). Push from your machine after downloading the project, or clone/copy the files into that repo:
-
-```bash
-# From a folder that contains this website code:
-git init
-git add .
-git commit -m "Initial Hira Corporation website"
-git branch -M main
-git remote add origin https://github.com/hiraoep/Hira-Corporation.git
-git push -u origin main
-```
-
-You can then set the GitHub repo to **private**. Cloudflare Pages still deploys private repos when connected with GitHub OAuth.
-
-### 2. Create a Pages project
-
-1. Open [Cloudflare Dashboard → Workers & Pages](https://dash.cloudflare.com/)
-2. **Create** → **Pages** → **Connect to Git**
-3. Select `hiraoep/Hira-Corporation`
-4. Build settings:
+## Cloudflare Pages
 
 | Setting | Value |
 | --- | --- |
-| Framework preset | Vite |
 | Build command | `npm run build` |
-| Build output directory | `dist` |
-| Root directory | `/` (default) |
-| Node version | `20` (or latest LTS) |
+| Output directory | `dist` |
+| Node | `20` |
 
-5. Click **Save and Deploy**
+SPA routing uses `public/_redirects`.
 
-SPA routing is already configured via `public/_redirects` (`/* → /index.html`).
+## Customize
 
-### 3. Attach your Cloudflare domain
-
-1. In the Pages project → **Custom domains** → **Set up a custom domain**
-2. Enter the domain you bought on Cloudflare (apex and/or `www`)
-3. Cloudflare will create/verify DNS automatically if the domain is on the same account
-4. Wait for TLS to become **Active**
-
-Typical DNS after connection:
-
-- Apex `@` → Pages (CNAME flattening / proxied)
-- `www` → your Pages project hostname
-
-## Customize before launch
-
-Edit `src/data/content.ts` for:
-
-- Company email, phone, address
-- Services, case studies, leadership bios
-- Tagline and descriptions
-
-Update contact inbox behavior in `src/components/ContactForm.tsx` if you later add Formspree or a Cloudflare Worker.
-
-## Stack
-
-- Vite + React + TypeScript
-- Tailwind CSS v4
-- React Router
-- Static output for Cloudflare Pages free tier
+Edit `src/data/content.ts` for email, WhatsApp, live job openings, and any extra branch details.

@@ -10,8 +10,8 @@ export function SectionHeading({ eyebrow, title, description, light }: Props) {
     <div className="max-w-2xl">
       {eyebrow && (
         <p
-          className={`text-xs font-medium uppercase tracking-[0.22em] ${
-            light ? 'text-moss' : 'text-forest'
+          className={`text-xs font-medium uppercase tracking-[0.2em] ${
+            light ? 'text-gold' : 'text-brand'
           }`}
         >
           {eyebrow}
@@ -19,17 +19,13 @@ export function SectionHeading({ eyebrow, title, description, light }: Props) {
       )}
       <h2
         className={`mt-3 font-display text-4xl font-semibold tracking-tight text-balance md:text-5xl ${
-          light ? 'text-mint' : 'text-ink'
+          light ? 'text-sand' : 'text-ink'
         }`}
       >
         {title}
       </h2>
       {description && (
-        <p
-          className={`mt-4 text-base leading-relaxed md:text-lg ${
-            light ? 'text-mint/75' : 'text-stone'
-          }`}
-        >
+        <p className={`mt-4 text-base leading-relaxed md:text-lg ${light ? 'text-sand/70' : 'text-stone'}`}>
           {description}
         </p>
       )}
