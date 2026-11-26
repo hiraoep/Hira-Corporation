@@ -15,6 +15,9 @@ export const company = {
   phone: '051-5960641',
   phoneTel: '+92515960641',
   phoneDisplay: '+92 51 5960641',
+  whatsapp: '+923490307920',
+  whatsappDisplay: '+92 349 0307920',
+  whatsappLink: 'https://wa.me/923490307920',
   address: 'Office No. 10-A, 1st Floor, Al-Falah Askaria, Committee Chowk, Rawalpindi, Punjab',
   applyFormUrl: 'https://forms.gle/AfB2p3413NBKN6ex9',
   hours: {

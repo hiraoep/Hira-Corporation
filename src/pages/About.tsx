@@ -40,7 +40,8 @@ export function About() {
                   ['Expiry', company.licenceExpiry],
                   ['Protectorate', company.peOffice],
                   ['Head office', company.address],
-                  ['Phone', company.phoneDisplay],
+                  ['WhatsApp / Mobile', company.whatsappDisplay],
+                  ['Office phone', company.phoneDisplay],
                 ].map(([label, value]) => (
                   <tr key={label} className="border-b border-gray-100 last:border-0">
                     <th className="w-[36%] bg-gray-50 px-4 py-3.5 font-semibold text-navy md:px-5">{label}</th>

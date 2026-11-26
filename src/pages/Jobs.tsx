@@ -132,7 +132,7 @@ export function Jobs() {
             <p className="mt-3 max-w-3xl text-[14px] leading-relaxed text-gray-600">
               Click <strong>Apply now</strong> on any job. You will be redirected to our Google Form
               ({company.applyFormUrl}). Keep passport, CNIC, experience certificates, and trade test
-              records ready. Or visit our Rawalpindi office / call {company.phoneDisplay}.
+              records ready. Or WhatsApp {company.whatsappDisplay} / visit our Rawalpindi office.
             </p>
             <div className="mt-5 flex flex-wrap gap-3">
               <a href={company.applyFormUrl} target="_blank" rel="noreferrer" className="btn-primary">

@@ -20,9 +20,19 @@ export function Layout() {
             <span className="mx-2 opacity-40">·</span>
             50+ Trade Test Centers Across Pakistan
           </p>
-          <a href={`tel:${company.phoneTel}`} className="hover:text-gold">
-            {company.phoneDisplay}
-          </a>
+          <div className="flex flex-wrap items-center gap-3">
+            <a href={`tel:${company.whatsapp}`} className="hover:text-gold">
+              {company.whatsappDisplay}
+            </a>
+            <a
+              href={company.whatsappLink}
+              target="_blank"
+              rel="noreferrer"
+              className="rounded-full bg-[#25D366] px-2.5 py-0.5 text-[11px] font-semibold text-white hover:brightness-110"
+            >
+              WhatsApp
+            </a>
+          </div>
         </div>
       </div>
 
@@ -121,8 +131,18 @@ export function Layout() {
             <p className="text-[12px] font-semibold uppercase tracking-[0.16em] text-gold">Contact</p>
             <ul className="mt-4 space-y-2 text-[14px] text-white/75">
               <li>
+                <a href={`tel:${company.whatsapp}`} className="hover:text-white">
+                  {company.whatsappDisplay}
+                </a>
+              </li>
+              <li>
+                <a href={company.whatsappLink} target="_blank" rel="noreferrer" className="hover:text-white">
+                  WhatsApp: {company.whatsappDisplay}
+                </a>
+              </li>
+              <li>
                 <a href={`tel:${company.phoneTel}`} className="hover:text-white">
-                  {company.phoneDisplay}
+                  Office: {company.phoneDisplay}
                 </a>
               </li>
               <li>

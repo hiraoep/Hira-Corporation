@@ -88,7 +88,7 @@ export function Hiring() {
             <SectionHeading
               eyebrow="Employer desk"
               title="Send your manpower requirement"
-              description={`Call ${company.phoneDisplay} or use the form. We respond during business hours.`}
+              description={`WhatsApp ${company.whatsappDisplay} or use the form. We respond during business hours.`}
             />
           </div>
           <div className="rounded-[var(--radius-lg)] bg-white p-6 shadow-[var(--shadow-card)] md:p-8">

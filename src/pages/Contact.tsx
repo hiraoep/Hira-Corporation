@@ -19,7 +19,21 @@ export function Contact() {
               <p className="mt-2 text-navy">{company.address}</p>
             </div>
             <div>
-              <p className="text-[12px] font-semibold uppercase tracking-[0.14em] text-gray-400">Phone</p>
+              <p className="text-[12px] font-semibold uppercase tracking-[0.14em] text-gray-400">WhatsApp / Mobile</p>
+              <a href={`tel:${company.whatsapp}`} className="mt-2 block font-semibold text-blue">
+                {company.whatsappDisplay}
+              </a>
+              <a
+                href={company.whatsappLink}
+                target="_blank"
+                rel="noreferrer"
+                className="mt-2 inline-flex rounded-full bg-[#25D366] px-4 py-2 text-[13px] font-semibold text-white hover:brightness-110"
+              >
+                Chat on WhatsApp
+              </a>
+            </div>
+            <div>
+              <p className="text-[12px] font-semibold uppercase tracking-[0.14em] text-gray-400">Office phone</p>
               <a href={`tel:${company.phoneTel}`} className="mt-2 inline-block font-semibold text-blue">
                 {company.phoneDisplay}
               </a>

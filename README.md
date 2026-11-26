@@ -11,7 +11,8 @@ Government-licensed **Overseas Employment Promoter (OEP #1061/RWP)** website (na
 | Proprietor | Muhammad Asghar |
 | Status | Valid until 31 Dec 2028 |
 | Office | Office No. 10-A, 1st Floor, Al-Falah Askaria, Committee Chowk, Rawalpindi |
-| Phone | 051-5960641 |
+| WhatsApp / Mobile | +92 349 0307920 |
+| Office phone | 051-5960641 |
 
 ## Visitor paths (homepage)
 
