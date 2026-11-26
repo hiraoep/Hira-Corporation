@@ -28,13 +28,16 @@ npm run preview  # preview the production build
 
 ### 1. Put this code on your GitHub repo
 
-Push this project to [hiraoep/Hira-Corporation](https://github.com/hiraoep/Hira-Corporation) on the `main` branch.
-
-If you are copying from this Cursor project:
+This agent cannot push to `hiraoep/Hira-Corporation` (that account is not connected to Cursor). Push from your machine after downloading the project, or clone/copy the files into that repo:
 
 ```bash
-git remote add github https://github.com/hiraoep/Hira-Corporation.git
-git push -u github main
+# From a folder that contains this website code:
+git init
+git add .
+git commit -m "Initial Hira Corporation website"
+git branch -M main
+git remote add origin https://github.com/hiraoep/Hira-Corporation.git
+git push -u origin main
 ```
 
 You can then set the GitHub repo to **private**. Cloudflare Pages still deploys private repos when connected with GitHub OAuth.
