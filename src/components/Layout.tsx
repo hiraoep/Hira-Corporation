@@ -5,16 +5,11 @@ import { company, navLinks } from '../data/content'
 export function Layout() {
   const [open, setOpen] = useState(false)
   const location = useLocation()
-  const isAdmin = location.pathname.startsWith('/admin')
 
   useEffect(() => {
     setOpen(false)
     window.scrollTo(0, 0)
   }, [location.pathname])
-
-  if (isAdmin) {
-    return <Outlet />
-  }
 
   return (
     <div className="flex min-h-screen flex-col">
@@ -120,11 +115,6 @@ export function Layout() {
                   </Link>
                 </li>
               ))}
-              <li>
-                <Link to="/admin" className="hover:text-white">
-                  Admin portal
-                </Link>
-              </li>
             </ul>
           </div>
           <div>

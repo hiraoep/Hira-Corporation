@@ -1,6 +1,6 @@
 # Hira Corporation — OEP Website
 
-Government-licensed **Overseas Employment Promoter (OEP #1061/RWP)** website inspired by professional Gulf recruitment agencies (Islamic Manpower–style layout, navy/gold UI, Inter + Libre Franklin).
+Government-licensed **Overseas Employment Promoter (OEP #1061/RWP)** website (navy/gold recruitment UI, Inter + Libre Franklin).
 
 ## Official BEOE details
 
@@ -19,14 +19,11 @@ Government-licensed **Overseas Employment Promoter (OEP #1061/RWP)** website ins
 2. **Gulf Jobs** — candidates browse openings  
 3. **Technical Training Centers** — 50+ trade test centers across Pakistan  
 
-## Job portal + admin
+## Job portal
 
-- Public jobs: `/jobs`  
-- Admin portal: `/admin`  
-- Default admin password: `HiraAdmin1061` (change in `src/data/content.ts`)  
+- Public jobs: `/jobs` (data from `public/jobs.json`)  
 - **Apply** opens Google Form: https://forms.gle/AfB2p3413NBKN6ex9  
-
-After posting jobs in Admin, click **Export jobs.json**, replace `public/jobs.json`, and redeploy so every visitor sees the new list.
+- To add or change openings, update `public/jobs.json` and redeploy  
 
 ## Local run
 
@@ -43,4 +40,4 @@ npm run dev
 | Output directory | `dist` |
 | Node | `20` |
 
-Connect your GitHub repo (`hiraoep/Hira-Corporation`) and attach your Cloudflare domain. SPA routing uses `public/_redirects`.
+SPA routing uses `public/_redirects`.

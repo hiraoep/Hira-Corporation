@@ -17,8 +17,6 @@ export const company = {
   phoneDisplay: '+92 51 5960641',
   address: 'Office No. 10-A, 1st Floor, Al-Falah Askaria, Committee Chowk, Rawalpindi, Punjab',
   applyFormUrl: 'https://forms.gle/AfB2p3413NBKN6ex9',
-  /** Change this password after first login. Stored client-side for the admin portal. */
-  adminPassword: 'HiraAdmin1061',
   hours: {
     weekdays: 'Monday – Saturday, 9:00 AM – 6:00 PM',
     friday: 'Friday: 9:00 AM – 12:30 PM, 2:30 PM – 6:00 PM',

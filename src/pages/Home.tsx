@@ -16,12 +16,7 @@ export function Home() {
   const [jobs, setJobs] = useState<Job[]>([])
 
   useEffect(() => {
-    const refresh = () => {
-      void loadJobsAsync().then((all) => setJobs(all.filter((j) => j.active).slice(0, 4)))
-    }
-    refresh()
-    window.addEventListener('hira-jobs-updated', refresh)
-    return () => window.removeEventListener('hira-jobs-updated', refresh)
+    void loadJobsAsync().then((all) => setJobs(all.filter((j) => j.active).slice(0, 4)))
   }, [])
 
   return (

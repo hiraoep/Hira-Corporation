@@ -9,12 +9,7 @@ export function Jobs() {
   const [country, setCountry] = useState('all')
 
   useEffect(() => {
-    const refresh = () => {
-      void loadJobsAsync().then((all) => setJobs(all.filter((j) => j.active)))
-    }
-    refresh()
-    window.addEventListener('hira-jobs-updated', refresh)
-    return () => window.removeEventListener('hira-jobs-updated', refresh)
+    void loadJobsAsync().then((all) => setJobs(all.filter((j) => j.active)))
   }, [])
 
   const countries = useMemo(

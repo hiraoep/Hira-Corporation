@@ -11,9 +11,6 @@ export type Job = {
   createdAt: string
 }
 
-const STORAGE_KEY = 'hira_jobs_v1'
-const AUTH_KEY = 'hira_admin_auth_v1'
-
 export const seedJobs: Job[] = [
   {
     id: 'mech-tech-sa',
@@ -89,36 +86,8 @@ export const seedJobs: Job[] = [
   },
 ]
 
-function canUseStorage() {
-  return typeof window !== 'undefined' && typeof window.localStorage !== 'undefined'
-}
-
-export function loadJobsSync(): Job[] {
-  if (!canUseStorage()) return seedJobs
-  try {
-    const raw = window.localStorage.getItem(STORAGE_KEY)
-    if (!raw) return seedJobs
-    const parsed = JSON.parse(raw) as Job[]
-    return Array.isArray(parsed) && parsed.length ? parsed : seedJobs
-  } catch {
-    return seedJobs
-  }
-}
-
-/** Prefer admin local drafts; otherwise public jobs.json; else seed. */
+/** Public jobs come from jobs.json (or built-in seed fallback). */
 export async function loadJobsAsync(): Promise<Job[]> {
-  if (canUseStorage()) {
-    const raw = window.localStorage.getItem(STORAGE_KEY)
-    if (raw) {
-      try {
-        const parsed = JSON.parse(raw) as Job[]
-        if (Array.isArray(parsed) && parsed.length) return parsed
-      } catch {
-        /* fall through */
-      }
-    }
-  }
-
   try {
     const res = await fetch(`/jobs.json?t=${Date.now()}`)
     if (res.ok) {
@@ -128,59 +97,5 @@ export async function loadJobsAsync(): Promise<Job[]> {
   } catch {
     /* fall through */
   }
-
   return seedJobs
-}
-
-export function loadJobs(): Job[] {
-  return loadJobsSync()
-}
-
-export function saveJobs(jobs: Job[]) {
-  if (!canUseStorage()) return
-  window.localStorage.setItem(STORAGE_KEY, JSON.stringify(jobs))
-  window.dispatchEvent(new Event('hira-jobs-updated'))
-}
-
-export function upsertJob(job: Job) {
-  const jobs = loadJobsSync()
-  const index = jobs.findIndex((j) => j.id === job.id)
-  if (index >= 0) jobs[index] = job
-  else jobs.unshift(job)
-  saveJobs(jobs)
-  return jobs
-}
-
-export function deleteJob(id: string) {
-  const jobs = loadJobsSync().filter((j) => j.id !== id)
-  saveJobs(jobs)
-  return jobs
-}
-
-export function exportJobsJson(jobs: Job[]) {
-  const blob = new Blob([JSON.stringify(jobs, null, 2)], { type: 'application/json' })
-  const url = URL.createObjectURL(blob)
-  const a = document.createElement('a')
-  a.href = url
-  a.download = 'jobs.json'
-  a.click()
-  URL.revokeObjectURL(url)
-}
-
-export function isAdminAuthed() {
-  if (!canUseStorage()) return false
-  return window.localStorage.getItem(AUTH_KEY) === '1'
-}
-
-export function setAdminAuthed(value: boolean) {
-  if (!canUseStorage()) return
-  if (value) window.localStorage.setItem(AUTH_KEY, '1')
-  else window.localStorage.removeItem(AUTH_KEY)
-}
-
-export function createJobId(title: string) {
-  return `${title
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/(^-|-$)/g, '')}-${Date.now()}`
 }
