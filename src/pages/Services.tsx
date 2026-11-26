@@ -5,84 +5,65 @@ import { countries, processSteps, services } from '../data/content'
 export function Services() {
   return (
     <>
-      <section className="border-b border-line bg-[#f7f8f6]">
-        <div className="mx-auto max-w-6xl px-5 py-16 md:px-8 md:py-24">
-          <p className="animate-rise text-xs font-medium uppercase tracking-[0.22em] text-brand">
-            Services
-          </p>
-          <h1 className="animate-rise delay-1 mt-4 max-w-3xl font-display text-5xl font-semibold tracking-tight text-ink md:text-6xl">
-            Recruitment, visa support, and documentation
+      <section className="relative overflow-hidden text-white">
+        <img src="/images/construction.jpg" alt="" className="absolute inset-0 h-full w-full object-cover" />
+        <div className="absolute inset-0 bg-navy/85" />
+        <div className="relative container-site py-20 md:py-28">
+          <p className="text-[13px] font-semibold uppercase tracking-[0.18em] text-gold">Services</p>
+          <h1 className="mt-4 max-w-3xl font-heading text-[42px] font-bold md:text-[56px]">
+            Recruitment, visa support, and trade testing
           </h1>
-          <p className="animate-rise delay-2 mt-6 max-w-2xl text-lg leading-relaxed text-stone">
-            Four pillars of overseas employment — built for Gulf employers and Pakistani candidates seeking legal placement.
+          <p className="mt-5 max-w-2xl text-[16px] text-white/75 md:text-[18px]">
+            End-to-end overseas employment solutions for Gulf employers and Pakistani workers.
           </p>
         </div>
       </section>
 
-      <section className="bg-white">
-        <div className="mx-auto max-w-6xl space-y-16 px-5 py-16 md:px-8 md:py-24">
-          {services.map((service, index) => (
-            <article
-              key={service.id}
-              id={service.id}
-              className="grid gap-8 border-t border-line pt-12 lg:grid-cols-[0.9fr_1.1fr]"
-            >
-              <div>
-                <p className="text-xs uppercase tracking-[0.18em] text-gold">0{index + 1}</p>
-                <h2 className="mt-3 font-display text-4xl font-semibold text-ink">{service.title}</h2>
-                <p className="mt-4 text-base leading-relaxed text-stone">{service.summary}</p>
-                <p className="mt-4 text-sm font-medium text-brand">{service.highlight}</p>
+      <section className="py-16 md:py-24">
+        <div className="container-site grid gap-8 md:grid-cols-2">
+          {services.map((service) => (
+            <article key={service.id} className="card-soft overflow-hidden">
+              <img src={service.image} alt="" className="h-52 w-full object-cover" />
+              <div className="p-7">
+                <h2 className="font-heading text-[24px] font-semibold text-navy">{service.title}</h2>
+                <p className="mt-3 text-[15px] leading-relaxed text-gray-600">{service.summary}</p>
+                <p className="mt-4 text-[13px] font-semibold text-blue">{service.highlight}</p>
               </div>
-              <ul className="grid gap-3 sm:grid-cols-2">
-                {service.points.map((point) => (
-                  <li key={point} className="border border-line bg-[#f7f8f6] px-4 py-4 text-sm text-ink">
-                    {point}
-                  </li>
-                ))}
-              </ul>
             </article>
           ))}
         </div>
       </section>
 
-      <section className="bg-ink text-sand">
-        <div className="mx-auto max-w-6xl px-5 py-20 md:px-8">
-          <SectionHeading
-            light
-            eyebrow="Process"
-            title="End-to-end recruitment pipeline"
-            description="A structured path from employer demand to worker deployment."
-          />
-          <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      <section className="bg-gray-50 py-16 md:py-24">
+        <div className="container-site">
+          <SectionHeading align="center" eyebrow="Process" title="End-to-end recruitment pipeline" />
+          <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
             {processSteps.map((step) => (
-              <article key={step.step} className="border border-sand/15 p-5">
-                <p className="text-sm text-gold">{step.step}</p>
-                <h3 className="mt-2 font-display text-2xl font-semibold">{step.title}</h3>
-                <p className="mt-2 text-sm text-sand/65">{step.body}</p>
+              <article key={step.step} className="rounded-[var(--radius-md)] bg-white p-6 shadow-[var(--shadow-card)]">
+                <p className="text-[13px] font-bold text-gold">{step.step}</p>
+                <h3 className="mt-2 font-heading text-[18px] font-semibold">{step.title}</h3>
+                <p className="mt-2 text-[14px] text-gray-600">{step.body}</p>
               </article>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="bg-[#f7f8f6]">
-        <div className="mx-auto max-w-6xl px-5 py-20 md:px-8">
-          <SectionHeading
-            eyebrow="Destinations"
-            title="Countries we commonly process"
-            description="Destination availability depends on active demand, visa category, and BEOE permissions."
-          />
-          <ul className="mt-10 flex flex-wrap gap-3">
-            {countries.map((country) => (
-              <li key={country} className="rounded-sm border border-line bg-white px-4 py-2 text-sm text-ink">
-                {country}
+      <section className="py-16 md:py-24">
+        <div className="container-site">
+          <SectionHeading eyebrow="Destinations" title="Countries we commonly process" />
+          <ul className="mt-8 flex flex-wrap gap-3">
+            {countries.map((c) => (
+              <li
+                key={c.code}
+                className="inline-flex items-center gap-2 rounded-full border border-gray-200 bg-white px-4 py-2 text-[14px] shadow-[var(--shadow-card)]"
+              >
+                <img src={`https://flagcdn.com/w40/${c.code}.png`} alt="" className="h-4 w-6 object-cover" />
+                {c.name}
               </li>
             ))}
           </ul>
-          <Link
-            to="/contact"
-            className="mt-12 inline-flex rounded-sm bg-brand px-5 py-3 text-sm font-medium text-white transition hover:bg-brand-bright"
-          >
+          <Link to="/hiring" className="btn-primary mt-10 inline-flex">
             Discuss your requirement
           </Link>
         </div>

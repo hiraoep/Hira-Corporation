@@ -1,40 +1,38 @@
 # Hira Corporation — OEP Website
 
-Official website for **Hira Corporation**, a Government of Pakistan licensed **Overseas Employment Promoter (OEP #1061/RWP)**.
+Government-licensed **Overseas Employment Promoter (OEP #1061/RWP)** website inspired by professional Gulf recruitment agencies (Islamic Manpower–style layout, navy/gold UI, Inter + Libre Franklin).
 
 ## Official BEOE details
 
 | Field | Value |
 | --- | --- |
-| Licence title | Hira Corporation |
-| Licence no. | 1061 / RWP |
+| Licence | 1061 / RWP |
+| Title | Hira Corporation |
 | Proprietor | Muhammad Asghar |
-| Status | Valid |
-| Expiry | 31 December 2028 |
-| Head office | Office No. 10-A, 1st Floor, Al-Falah Askaria, Committee Chowk, Rawalpindi, Punjab |
+| Status | Valid until 31 Dec 2028 |
+| Office | Office No. 10-A, 1st Floor, Al-Falah Askaria, Committee Chowk, Rawalpindi |
 | Phone | 051-5960641 |
 
-Verify on the [BEOE OEP list](https://beoe.gov.pk/list-of-oeps).
+## Visitor paths (homepage)
 
-## Pages
+1. **Hiring** — employers request manpower  
+2. **Gulf Jobs** — candidates browse openings  
+3. **Technical Training Centers** — 50+ trade test centers across Pakistan  
 
-- `/` — Home (licence, services, process, jobs)
-- `/about` — Company & BEOE licence table
-- `/services` — Industrial, domestic, visa, attestation
-- `/jobs` — Openings
-- `/submit-cv` — Candidate inquiry form
-- `/contact` — Employer contact
+## Job portal + admin
 
-## Local development
+- Public jobs: `/jobs`  
+- Admin portal: `/admin`  
+- Default admin password: `HiraAdmin1061` (change in `src/data/content.ts`)  
+- **Apply** opens Google Form: https://forms.gle/AfB2p3413NBKN6ex9  
+
+After posting jobs in Admin, click **Export jobs.json**, replace `public/jobs.json`, and redeploy so every visitor sees the new list.
+
+## Local run
 
 ```bash
 npm install
 npm run dev
-```
-
-```bash
-npm run build
-npm run preview
 ```
 
 ## Cloudflare Pages
@@ -45,8 +43,4 @@ npm run preview
 | Output directory | `dist` |
 | Node | `20` |
 
-SPA routing uses `public/_redirects`.
-
-## Customize
-
-Edit `src/data/content.ts` for email, WhatsApp, live job openings, and any extra branch details.
+Connect your GitHub repo (`hiraoep/Hira-Corporation`) and attach your Cloudflare domain. SPA routing uses `public/_redirects`.

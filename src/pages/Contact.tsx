@@ -3,56 +3,44 @@ import { company } from '../data/content'
 
 export function Contact() {
   return (
-    <section className="bg-[#f7f8f6]">
-      <div className="mx-auto grid max-w-6xl gap-12 px-5 py-16 md:grid-cols-[0.9fr_1.1fr] md:px-8 md:py-24">
+    <section className="bg-gray-50 py-16 md:py-24">
+      <div className="container-site grid gap-12 lg:grid-cols-2">
         <div>
-          <p className="animate-rise text-xs font-medium uppercase tracking-[0.22em] text-brand">
-            Contact
-          </p>
-          <h1 className="animate-rise delay-1 mt-4 font-display text-5xl font-semibold tracking-tight text-ink md:text-6xl">
+          <p className="text-[13px] font-semibold uppercase tracking-[0.18em] text-blue">Contact</p>
+          <h1 className="mt-4 font-heading text-[42px] font-bold text-navy md:text-[52px]">
             Get in touch with Hira Corporation
           </h1>
-          <p className="animate-rise delay-2 mt-6 text-base leading-relaxed text-stone md:text-lg">
-            Employers and candidates are welcome. Tell us what you need — workforce, visa guidance,
-            or job placement — and we will respond during office hours.
+          <p className="mt-5 text-[16px] leading-relaxed text-gray-600">
+            Employers, candidates, and training partners are welcome. We respond during office hours.
           </p>
-
-          <div className="animate-rise delay-3 mt-10 space-y-6 border-t border-line pt-8 text-sm">
+          <div className="mt-10 space-y-6 text-[14px]">
             <div>
-              <p className="text-xs uppercase tracking-[0.16em] text-stone">Head office</p>
-              <p className="mt-2 leading-relaxed text-ink">{company.address}</p>
+              <p className="text-[12px] font-semibold uppercase tracking-[0.14em] text-gray-400">Head office</p>
+              <p className="mt-2 text-navy">{company.address}</p>
             </div>
             <div>
-              <p className="text-xs uppercase tracking-[0.16em] text-stone">Phone</p>
-              <a href={`tel:${company.phoneTel}`} className="mt-2 inline-block text-brand hover:underline">
+              <p className="text-[12px] font-semibold uppercase tracking-[0.14em] text-gray-400">Phone</p>
+              <a href={`tel:${company.phoneTel}`} className="mt-2 inline-block font-semibold text-blue">
                 {company.phoneDisplay}
               </a>
-              <p className="mt-1 text-stone">Landline: {company.phone}</p>
             </div>
             <div>
-              <p className="text-xs uppercase tracking-[0.16em] text-stone">Email</p>
-              <a href={`mailto:${company.email}`} className="mt-2 inline-block text-brand hover:underline">
+              <p className="text-[12px] font-semibold uppercase tracking-[0.14em] text-gray-400">Email</p>
+              <a href={`mailto:${company.email}`} className="mt-2 inline-block font-semibold text-blue">
                 {company.email}
               </a>
             </div>
             <div>
-              <p className="text-xs uppercase tracking-[0.16em] text-stone">Business hours</p>
-              <p className="mt-2 text-ink">{company.hours.weekdays}</p>
-              <p className="mt-1 text-ink">{company.hours.friday}</p>
-              <p className="mt-1 text-stone">{company.hours.sunday}</p>
-            </div>
-            <div>
-              <p className="text-xs uppercase tracking-[0.16em] text-stone">Licence</p>
-              <p className="mt-2 text-ink">
-                OEP #{company.licenceShort} · {company.proprietor} · {company.licenceStatus}
-              </p>
+              <p className="text-[12px] font-semibold uppercase tracking-[0.14em] text-gray-400">Hours</p>
+              <p className="mt-2 text-navy">{company.hours.weekdays}</p>
+              <p className="mt-1 text-navy">{company.hours.friday}</p>
+              <p className="mt-1 text-gray-600">{company.hours.sunday}</p>
             </div>
           </div>
         </div>
-
-        <div className="animate-rise delay-2 border border-line bg-white p-6 md:p-8">
-          <h2 className="font-display text-3xl font-semibold text-ink">Send a message</h2>
-          <p className="mt-2 text-sm text-stone">For employers requesting manpower.</p>
+        <div className="rounded-[var(--radius-lg)] bg-white p-6 shadow-[var(--shadow-card)] md:p-8">
+          <h2 className="font-heading text-[28px] font-semibold text-navy">Send a message</h2>
+          <p className="mt-2 text-[14px] text-gray-600">For employers requesting manpower.</p>
           <div className="mt-6">
             <ContactForm variant="employer" />
           </div>

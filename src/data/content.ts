@@ -1,25 +1,24 @@
-/** Official details from Bureau of Emigration & Overseas Employment (BEOE). */
 export const company = {
   name: 'Hira Corporation',
   shortName: 'Hira',
-  tagline: 'Your trusted overseas employment partner',
+  tagline: 'Your trusted recruitment partner',
   description:
-    'Hira Corporation is a Government of Pakistan licensed Overseas Employment Promoter (OEP), connecting Pakistani workers with verified employers across the Gulf and beyond.',
+    'Hira Corporation is a Government of Pakistan licensed Overseas Employment Promoter (OEP). We deliver reliable, fast manpower for Gulf employers — backed by trade testing across Pakistan and end-to-end visa processing.',
   licenceNo: '1061 / RWP',
   licenceShort: '1061/RWP',
   licenceStatus: 'Valid',
   licenceExpiry: '31 December 2028',
   proprietor: 'Muhammad Asghar',
   peOffice: 'Rawalpindi',
-  permissionsNote: 'Permissions available under BEOE licence',
   beoeUrl: 'https://beoe.gov.pk/list-of-oeps',
   email: 'info@hiracorp.pk',
   phone: '051-5960641',
   phoneTel: '+92515960641',
   phoneDisplay: '+92 51 5960641',
-  whatsapp: '+92 51 5960641',
   address: 'Office No. 10-A, 1st Floor, Al-Falah Askaria, Committee Chowk, Rawalpindi, Punjab',
-  city: 'Rawalpindi',
+  applyFormUrl: 'https://forms.gle/AfB2p3413NBKN6ex9',
+  /** Change this password after first login. Stored client-side for the admin portal. */
+  adminPassword: 'HiraAdmin1061',
   hours: {
     weekdays: 'Monday – Saturday, 9:00 AM – 6:00 PM',
     friday: 'Friday: 9:00 AM – 12:30 PM, 2:30 PM – 6:00 PM',
@@ -28,79 +27,87 @@ export const company = {
 }
 
 export const navLinks = [
-  { to: '/about', label: 'About' },
+  { to: '/hiring', label: 'Hiring' },
+  { to: '/jobs', label: 'Gulf Jobs' },
+  { to: '/training', label: 'Training Centers' },
   { to: '/services', label: 'Services' },
-  { to: '/jobs', label: 'Jobs' },
-  { to: '/submit-cv', label: 'Submit CV' },
+  { to: '/about', label: 'About' },
   { to: '/contact', label: 'Contact' },
+]
+
+export const landingPaths = [
+  {
+    to: '/hiring',
+    title: 'Hiring',
+    subtitle: 'For employers',
+    description: 'Request skilled Pakistani manpower with fast screening, trade testing, and deployment support.',
+    image: '/images/hiring.jpg',
+    cta: 'Start hiring',
+  },
+  {
+    to: '/jobs',
+    title: 'Gulf Jobs',
+    subtitle: 'For candidates',
+    description: 'Browse open Gulf vacancies and apply online through our official application form.',
+    image: '/images/gulf.jpg',
+    cta: 'Find a job',
+  },
+  {
+    to: '/training',
+    title: 'Technical Training Centers',
+    subtitle: 'Trade testing network',
+    description: 'Access our network of 50+ technical trade test centers across Pakistan before deployment.',
+    image: '/images/training.jpg',
+    cta: 'View centers',
+  },
+]
+
+export const stats = [
+  { value: '50+', label: 'Trade test centers' },
+  { value: 'Fast', label: 'Manpower deployment' },
+  { value: 'OEP', label: `Licence #${company.licenceShort}` },
+  { value: 'Gulf', label: 'Focused placements' },
 ]
 
 export const trustBadges = [
   `Govt. Licensed OEP #${company.licenceShort}`,
   'BEOE Registered',
-  'Protector Clearance Support',
-  'Gulf & Beyond Placements',
-]
-
-export const stats = [
-  { value: 'OEP', label: 'Licence 1061/RWP' },
-  { value: 'Valid', label: 'Until Dec 2028' },
-  { value: 'RWP', label: 'Protectorate Office' },
-  { value: 'End-to-End', label: 'Recruitment Support' },
+  '50+ Trade Test Centers',
+  'Fast Manpower Provider',
 ]
 
 export const services = [
   {
     id: 'industrial',
-    title: 'Industrial recruitment',
+    title: 'Industrial Recruitment',
     summary:
-      'Skilled and semi-skilled workers for construction, oil & gas, manufacturing, facilities, and hospitality employers across the Gulf region.',
-    points: [
-      'Trade-tested technicians and operators',
-      'Construction and project manpower',
-      'Oil, gas, and industrial support staff',
-      'Client interview coordination',
-    ],
-    highlight: 'Skilled & semi-skilled workforce',
+      'Skilled and semi-skilled workers for construction, oil & gas, petrochemical, manufacturing, and facilities projects across the Gulf.',
+    highlight: 'Trade-tested workforce',
+    image: '/images/construction.jpg',
   },
   {
     id: 'domestic',
-    title: 'Domestic recruitment',
+    title: 'Domestic Recruitment',
     summary:
-      'Household and personal staff recruitment for Gulf families — drivers, cooks, housekeepers, and related roles through compliant channels.',
-    points: [
-      'Drivers and household staff',
-      'Document preparation support',
-      'Orientation before travel',
-      'Family employer coordination',
-    ],
-    highlight: 'Household staffing support',
+      'Household staff recruitment for Gulf families — drivers, cooks, housekeepers, and related roles through compliant channels.',
+    highlight: 'Household staffing',
+    image: '/images/hiring.jpg',
   },
   {
     id: 'visa',
-    title: 'Visa processing',
+    title: 'Visa Processing',
     summary:
-      'Work visa processing support for Saudi Arabia, UAE, Qatar, Oman, Bahrain, Kuwait, and other approved destinations.',
-    points: [
-      'Block and company visa handling',
-      'Embassy documentation support',
-      'GAMCA / Wafid medical coordination',
-      'e-Protector clearance guidance',
-    ],
-    highlight: 'GCC & overseas visas',
+      'Complete work visa processing support for Saudi Arabia, UAE, Qatar, Oman, Bahrain, Kuwait, and other destinations.',
+    highlight: 'Embassy & Protector support',
+    image: '/images/gulf.jpg',
   },
   {
-    id: 'attestation',
-    title: 'Document attestation',
+    id: 'training',
+    title: 'Trade Testing & Training',
     summary:
-      'Guidance and processing support for educational and professional document attestation required for overseas employment.',
-    points: [
-      'Degree and certificate attestation',
-      'MOFA / embassy legalization support',
-      'Contract and CNIC documentation',
-      'Pre-departure checklist',
-    ],
-    highlight: 'Attestation & paperwork',
+      'Skill verification through our network of more than 50 technical trade test centers across Pakistan.',
+    highlight: '50+ centers nationwide',
+    image: '/images/training.jpg',
   },
 ]
 
@@ -108,157 +115,120 @@ export const processSteps = [
   {
     step: '01',
     title: 'Requirement analysis',
-    body: 'We review employer demand, job specs, salary, and deployment timelines.',
+    body: 'We confirm roles, quantities, salary package, and deployment timeline with the employer.',
   },
   {
     step: '02',
     title: 'Sourcing & matching',
-    body: 'Candidates are sourced from our network and matched to role requirements.',
+    body: 'Candidates are sourced and shortlisted against trade, experience, and document readiness.',
   },
   {
     step: '03',
-    title: 'Screening & selection',
-    body: 'Document checks, skill screening, and employer interviews where required.',
+    title: 'Trade testing',
+    body: 'Workers are tested at our partner technical centers to prove skill before selection.',
   },
   {
     step: '04',
-    title: 'Processing & medical',
-    body: 'Visa paperwork, GAMCA medical coordination, and Protector clearance support.',
+    title: 'Screening & interviews',
+    body: 'Document checks, medical readiness, and employer interviews where required.',
   },
   {
     step: '05',
-    title: 'Deployment',
-    body: 'Travel arrangements, orientation, and supervised departure for selected workers.',
+    title: 'Visa & Protector',
+    body: 'Visa paperwork, GAMCA medical coordination, and e-Protector clearance support.',
   },
   {
     step: '06',
-    title: 'Aftercare',
-    body: 'Post-deployment coordination for welfare follow-up and replacement cases where applicable.',
+    title: 'Fast deployment',
+    body: 'Orientation, ticketing, and supervised departure — with post-placement follow-up.',
   },
 ]
 
 export const advantages = [
   {
     title: 'Government licensed',
-    body: `Official OEP licence #${company.licenceShort} issued under the Bureau of Emigration & Overseas Employment.`,
+    body: `Official OEP licence #${company.licenceShort} from BEOE — valid through ${company.licenceExpiry}.`,
+  },
+  {
+    title: '50+ trade test centers',
+    body: 'Nationwide technical testing network so employers receive verified, job-ready workers.',
+  },
+  {
+    title: 'Reliable & fast',
+    body: 'Streamlined sourcing-to-deployment workflow designed for quick, compliant manpower supply.',
+  },
+  {
+    title: 'Gulf specialist',
+    body: 'Strong focus on Saudi Arabia, UAE, Qatar, Oman, Bahrain, and Kuwait demand.',
+  },
+  {
+    title: 'End-to-end support',
+    body: 'From trade test to visa, medical, Protector clearance, and travel coordination.',
   },
   {
     title: 'Transparent process',
-    body: 'Clear steps from sourcing to Protector clearance — so employers and workers know what happens next.',
-  },
-  {
-    title: 'Gulf-focused placements',
-    body: 'Strong focus on Saudi Arabia, UAE, Qatar, and other GCC destinations with verified demand.',
-  },
-  {
-    title: 'Document & visa support',
-    body: 'Attestation guidance, medical coordination, and embassy paperwork handled with care.',
-  },
-  {
-    title: 'Candidate screening',
-    body: 'We prioritize fit, documentation readiness, and trade skills before shortlisting.',
-  },
-  {
-    title: 'Local Rawalpindi office',
-    body: 'Visit us at Al-Falah Askaria, Committee Chowk — easy access for candidates and employers.',
+    body: 'Clear communication for employers and candidates at every stage of recruitment.',
   },
 ]
+
+export const jobFields = [
+  'Electricians & Instrumentation',
+  'Mechanical / HVAC Technicians',
+  'Welders & Fabricators',
+  'Civil & Plumbing',
+  'Heavy Equipment Operators',
+  'Drivers (LTV / HTV)',
+  'Scaffolders & Riggers',
+  'Hospitality & Kitchen Staff',
+  'Domestic Workers',
+  'Security & Facilities',
+  'Oil & Gas Helpers',
+  'Manufacturing Operators',
+]
+
+export const tradeCenters = {
+  countLabel: '50+',
+  headline: 'More than 50 technical trade test centers across Pakistan',
+  summary:
+    'Before deployment, candidates can be trade-tested through Hira Corporation’s partner network of technical centers nationwide — so employers get verified skills, not just CVs.',
+  regions: [
+    {
+      region: 'Punjab',
+      cities: ['Rawalpindi', 'Islamabad', 'Lahore', 'Faisalabad', 'Multan', 'Gujranwala', 'Sialkot'],
+    },
+    {
+      region: 'Sindh',
+      cities: ['Karachi', 'Hyderabad', 'Sukkur'],
+    },
+    {
+      region: 'Khyber Pakhtunkhwa',
+      cities: ['Peshawar', 'Abbottabad', 'Mardan'],
+    },
+    {
+      region: 'Balochistan & others',
+      cities: ['Quetta', 'Gwadar corridor partners', 'Additional partner centers'],
+    },
+  ],
+  trades: [
+    'Electrical',
+    'Mechanical',
+    'Welding',
+    'Plumbing',
+    'HVAC',
+    'Masonry',
+    'Carpentry',
+    'Driving assessments',
+    'Scaffolding',
+    'Pipe fitting',
+  ],
+}
 
 export const countries = [
-  'Saudi Arabia',
-  'UAE',
-  'Qatar',
-  'Oman',
-  'Bahrain',
-  'Kuwait',
-  'Malaysia',
-  'Other approved destinations',
-]
-
-export const industries = [
-  'Construction',
-  'Oil & Gas',
-  'Manufacturing',
-  'Hospitality',
-  'Facilities & Maintenance',
-  'Transport & Driving',
-  'Domestic Services',
-  'Healthcare Support',
-]
-
-/** Sample openings — replace with live vacancies from Hira Corporation. */
-export const jobs = [
-  {
-    id: 'mech-tech-sa',
-    title: 'Mechanical Technician',
-    country: 'Saudi Arabia',
-    countryCode: 'SA',
-    sector: 'Maintenance',
-    salary: 'SAR 1,800+',
-    type: 'Free recruitment',
-  },
-  {
-    id: 'elec-tech-sa',
-    title: 'Electrical Technician',
-    country: 'Saudi Arabia',
-    countryCode: 'SA',
-    sector: 'Industrial',
-    salary: 'SAR 1,500+',
-    type: 'Free recruitment',
-  },
-  {
-    id: 'hvac-uae',
-    title: 'HVAC / Refrigeration Technician',
-    country: 'UAE',
-    countryCode: 'AE',
-    sector: 'Facilities',
-    salary: 'AED negotiable',
-    type: 'Company visa',
-  },
-  {
-    id: 'driver-sa',
-    title: 'Light Vehicle Driver',
-    country: 'Saudi Arabia',
-    countryCode: 'SA',
-    sector: 'Transport',
-    salary: 'SAR 1,400+',
-    type: 'Domestic / company',
-  },
-  {
-    id: 'welder-qa',
-    title: 'Arc / TIG Welder',
-    country: 'Qatar',
-    countryCode: 'QA',
-    sector: 'Construction',
-    salary: 'QAR negotiable',
-    type: 'Project based',
-  },
-  {
-    id: 'cook-sa',
-    title: 'Cook / Kitchen Staff',
-    country: 'Saudi Arabia',
-    countryCode: 'SA',
-    sector: 'Hospitality',
-    salary: 'SAR 1,200+',
-    type: 'Domestic / hotel',
-  },
-]
-
-export const aboutMilestones = [
-  {
-    title: 'Licensed OEP',
-    body: `Hira Corporation operates under BEOE licence ${company.licenceNo}, with Protectorate office Rawalpindi.`,
-  },
-  {
-    title: 'Proprietor',
-    body: `The licence is held by ${company.proprietor}, responsible for compliant overseas recruitment operations.`,
-  },
-  {
-    title: 'Current validity',
-    body: `Licence status: ${company.licenceStatus}. Expiry date on BEOE record: ${company.licenceExpiry}.`,
-  },
-  {
-    title: 'Head office',
-    body: company.address,
-  },
+  { name: 'Saudi Arabia', code: 'sa' },
+  { name: 'UAE', code: 'ae' },
+  { name: 'Qatar', code: 'qa' },
+  { name: 'Oman', code: 'om' },
+  { name: 'Bahrain', code: 'bh' },
+  { name: 'Kuwait', code: 'kw' },
+  { name: 'Malaysia', code: 'my' },
 ]

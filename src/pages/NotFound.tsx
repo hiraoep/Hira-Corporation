@@ -2,18 +2,19 @@ import { Link } from 'react-router-dom'
 
 export function NotFound() {
   return (
-    <section className="mx-auto flex min-h-[55vh] max-w-6xl flex-col items-start justify-center px-5 py-20 md:px-8">
-      <p className="text-xs font-medium uppercase tracking-[0.22em] text-brand">404</p>
-      <h1 className="mt-4 font-display text-5xl font-semibold text-ink">Page not found</h1>
-      <p className="mt-4 max-w-md text-stone">
-        That page does not exist. Return home or browse current overseas job openings.
-      </p>
+    <section className="container-site flex min-h-[55vh] flex-col items-start justify-center py-20">
+      <p className="text-[13px] font-semibold uppercase tracking-[0.18em] text-blue">404</p>
+      <h1 className="mt-3 font-heading text-[42px] font-bold text-navy">Page not found</h1>
+      <p className="mt-3 max-w-md text-gray-600">Choose a path below to continue.</p>
       <div className="mt-8 flex flex-wrap gap-3">
-        <Link to="/" className="rounded-sm bg-brand px-5 py-3 text-sm font-medium text-white">
-          Back to home
+        <Link to="/" className="btn-primary">
+          Home
         </Link>
-        <Link to="/jobs" className="rounded-sm border border-line px-5 py-3 text-sm font-medium text-ink">
-          View jobs
+        <Link to="/jobs" className="btn-navy">
+          Gulf Jobs
+        </Link>
+        <Link to="/hiring" className="btn-navy">
+          Hiring
         </Link>
       </div>
     </section>

@@ -2,30 +2,41 @@ type Props = {
   eyebrow?: string
   title: string
   description?: string
+  align?: 'left' | 'center'
   light?: boolean
 }
 
-export function SectionHeading({ eyebrow, title, description, light }: Props) {
+export function SectionHeading({
+  eyebrow,
+  title,
+  description,
+  align = 'left',
+  light,
+}: Props) {
   return (
-    <div className="max-w-2xl">
+    <div className={`max-w-3xl ${align === 'center' ? 'mx-auto text-center' : ''}`}>
       {eyebrow && (
         <p
-          className={`text-xs font-medium uppercase tracking-[0.2em] ${
-            light ? 'text-gold' : 'text-brand'
+          className={`text-[12px] font-semibold uppercase tracking-[0.18em] ${
+            light ? 'text-gold' : 'text-blue'
           }`}
         >
           {eyebrow}
         </p>
       )}
       <h2
-        className={`mt-3 font-display text-4xl font-semibold tracking-tight text-balance md:text-5xl ${
-          light ? 'text-sand' : 'text-ink'
+        className={`mt-3 font-heading text-[32px] font-bold leading-tight tracking-tight md:text-[42px] ${
+          light ? 'text-white' : 'text-navy'
         }`}
       >
         {title}
       </h2>
       {description && (
-        <p className={`mt-4 text-base leading-relaxed md:text-lg ${light ? 'text-sand/70' : 'text-stone'}`}>
+        <p
+          className={`mt-4 text-[15px] leading-relaxed md:text-[17px] ${
+            light ? 'text-white/70' : 'text-gray-600'
+          }`}
+        >
           {description}
         </p>
       )}

@@ -1,72 +1,152 @@
+import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { company, jobs } from '../data/content'
+import { company } from '../data/content'
+import { loadJobsAsync, type Job } from '../lib/jobsStore'
 
 export function Jobs() {
+  const [jobs, setJobs] = useState<Job[]>([])
+  const [query, setQuery] = useState('')
+  const [country, setCountry] = useState('all')
+
+  useEffect(() => {
+    const refresh = () => {
+      void loadJobsAsync().then((all) => setJobs(all.filter((j) => j.active)))
+    }
+    refresh()
+    window.addEventListener('hira-jobs-updated', refresh)
+    return () => window.removeEventListener('hira-jobs-updated', refresh)
+  }, [])
+
+  const countries = useMemo(
+    () => Array.from(new Set(jobs.map((j) => j.country))).sort(),
+    [jobs],
+  )
+
+  const filtered = jobs.filter((job) => {
+    const q = query.toLowerCase()
+    const matchesQuery =
+      !q ||
+      job.title.toLowerCase().includes(q) ||
+      job.sector.toLowerCase().includes(q) ||
+      job.country.toLowerCase().includes(q)
+    const matchesCountry = country === 'all' || job.country === country
+    return matchesQuery && matchesCountry
+  })
+
   return (
     <>
-      <section className="border-b border-line bg-[#f7f8f6]">
-        <div className="mx-auto max-w-6xl px-5 py-16 md:px-8 md:py-24">
-          <p className="animate-rise text-xs font-medium uppercase tracking-[0.22em] text-brand">
-            Jobs
-          </p>
-          <h1 className="animate-rise delay-1 mt-4 max-w-3xl font-display text-5xl font-semibold tracking-tight text-ink md:text-6xl">
-            Open jobs for overseas employment
+      <section className="relative overflow-hidden text-white">
+        <img src="/images/gulf.jpg" alt="" className="absolute inset-0 h-full w-full object-cover" />
+        <div className="absolute inset-0 bg-navy/85" />
+        <div className="relative container-site py-20 md:py-28">
+          <p className="text-[13px] font-semibold uppercase tracking-[0.18em] text-gold">Gulf Jobs</p>
+          <h1 className="mt-4 max-w-3xl font-heading text-[42px] font-bold leading-tight md:text-[56px]">
+            Open jobs across the Gulf
           </h1>
-          <p className="animate-rise delay-2 mt-6 max-w-2xl text-lg leading-relaxed text-stone">
-            Browse sample openings. Demand changes frequently — call or submit your CV for the latest list from Hira Corporation.
+          <p className="mt-5 max-w-2xl text-[16px] text-white/75 md:text-[18px]">
+            Browse vacancies posted by Hira Corporation. Click Apply to open our official Google Form
+            and submit your application.
           </p>
         </div>
       </section>
 
-      <section className="bg-white">
-        <div className="mx-auto max-w-6xl px-5 py-16 md:px-8 md:py-20">
-          <div className="grid gap-4">
-            {jobs.map((job) => (
-              <article
-                key={job.id}
-                className="flex flex-col gap-4 border border-line p-5 md:flex-row md:items-center md:justify-between md:p-6"
-              >
-                <div>
-                  <p className="text-xs uppercase tracking-[0.16em] text-stone">
-                    {job.sector} · {job.country} ({job.countryCode})
-                  </p>
-                  <h2 className="mt-2 font-display text-2xl font-semibold text-ink md:text-3xl">
-                    {job.title}
-                  </h2>
-                  <p className="mt-2 text-sm text-brand">{job.salary}</p>
-                </div>
-                <div className="flex flex-wrap items-center gap-3">
-                  <span className="rounded-sm bg-mist px-3 py-1.5 text-xs text-ink">{job.type}</span>
-                  <Link
-                    to="/submit-cv"
-                    className="rounded-sm bg-brand px-4 py-2 text-sm font-medium text-white transition hover:bg-brand-bright"
-                  >
-                    Apply / submit CV
-                  </Link>
-                </div>
-              </article>
+      <section className="border-b border-gray-100 bg-white py-6">
+        <div className="container-site flex flex-col gap-3 md:flex-row">
+          <input
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="Search job title, sector, country…"
+            className="w-full rounded-full border border-gray-200 px-5 py-3 text-[14px] outline-none focus:border-gold md:flex-1"
+          />
+          <select
+            value={country}
+            onChange={(e) => setCountry(e.target.value)}
+            className="rounded-full border border-gray-200 px-5 py-3 text-[14px] outline-none focus:border-gold"
+          >
+            <option value="all">All countries</option>
+            {countries.map((c) => (
+              <option key={c} value={c}>
+                {c}
+              </option>
             ))}
-          </div>
+          </select>
+        </div>
+      </section>
 
-          <div className="mt-12 border border-line bg-[#f7f8f6] p-6 md:p-8">
-            <h3 className="font-display text-2xl font-semibold text-ink">How to apply</h3>
-            <p className="mt-3 max-w-2xl text-sm leading-relaxed text-stone">
-              Send your CV with passport copy, CNIC, experience certificates, and trade details to{' '}
-              <a href={`mailto:${company.email}`} className="text-brand hover:underline">
-                {company.email}
-              </a>{' '}
-              or visit our Rawalpindi office. You can also call{' '}
-              <a href={`tel:${company.phoneTel}`} className="text-brand hover:underline">
-                {company.phoneDisplay}
+      <section className="bg-gray-50 py-12 md:py-16">
+        <div className="container-site">
+          {filtered.length === 0 ? (
+            <div className="rounded-[var(--radius-lg)] bg-white p-10 text-center shadow-[var(--shadow-card)]">
+              <h2 className="font-heading text-[24px] font-semibold text-navy">No jobs match your filters</h2>
+              <p className="mt-3 text-[14px] text-gray-600">
+                Clear filters or submit your CV via the apply form for future openings.
+              </p>
+              <a
+                href={company.applyFormUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="btn-primary mt-6 inline-flex"
+              >
+                Open application form
               </a>
-              .
+            </div>
+          ) : (
+            <div className="grid gap-4">
+              {filtered.map((job) => (
+                <article
+                  key={job.id}
+                  className="flex flex-col gap-4 rounded-[var(--radius-md)] bg-white p-5 shadow-[var(--shadow-card)] md:flex-row md:items-center md:justify-between md:p-6"
+                >
+                  <div className="flex items-start gap-4">
+                    <img
+                      src={`https://flagcdn.com/w40/${job.countryCode}.png`}
+                      alt=""
+                      className="mt-1 h-6 w-8 rounded-sm object-cover"
+                    />
+                    <div>
+                      <p className="text-[12px] font-medium uppercase tracking-[0.12em] text-gray-400">
+                        {job.sector} · {job.country}
+                      </p>
+                      <h2 className="mt-1 font-heading text-[22px] font-semibold text-navy">{job.title}</h2>
+                      <p className="mt-2 text-[14px] text-gray-600">{job.description}</p>
+                      <div className="mt-3 flex flex-wrap gap-2">
+                        <span className="rounded-full bg-gold-light px-3 py-1 text-[12px] font-semibold text-navy">
+                          {job.salary}
+                        </span>
+                        <span className="rounded-full bg-gray-100 px-3 py-1 text-[12px] font-medium text-gray-600">
+                          {job.type}
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                  <a
+                    href={company.applyFormUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="btn-primary shrink-0"
+                  >
+                    Apply now
+                  </a>
+                </article>
+              ))}
+            </div>
+          )}
+
+          <div className="mt-10 rounded-[var(--radius-lg)] border border-gray-200 bg-white p-6 md:p-8">
+            <h3 className="font-heading text-[22px] font-semibold text-navy">How to apply</h3>
+            <p className="mt-3 max-w-3xl text-[14px] leading-relaxed text-gray-600">
+              Click <strong>Apply now</strong> on any job. You will be redirected to our Google Form
+              ({company.applyFormUrl}). Keep passport, CNIC, experience certificates, and trade test
+              records ready. Or visit our Rawalpindi office / call {company.phoneDisplay}.
             </p>
-            <Link
-              to="/submit-cv"
-              className="mt-6 inline-flex text-sm font-medium text-brand underline-offset-4 hover:underline"
-            >
-              Use the CV form →
-            </Link>
+            <div className="mt-5 flex flex-wrap gap-3">
+              <a href={company.applyFormUrl} target="_blank" rel="noreferrer" className="btn-primary">
+                Open Google Form
+              </a>
+              <Link to="/contact" className="btn-navy">
+                Contact office
+              </Link>
+            </div>
           </div>
         </div>
       </section>
