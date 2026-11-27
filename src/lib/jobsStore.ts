@@ -9,6 +9,7 @@ export type Job = {
   description: string
   active: boolean
   createdAt: string
+  updatedAt?: string
 }
 
 export const seedJobs: Job[] = [
@@ -86,16 +87,27 @@ export const seedJobs: Job[] = [
   },
 ]
 
-/** Public jobs come from jobs.json (or built-in seed fallback). */
+/** Live jobs from /api/jobs, with static JSON / seed fallbacks. */
 export async function loadJobsAsync(): Promise<Job[]> {
   try {
-    const res = await fetch(`/jobs.json?t=${Date.now()}`)
+    const res = await fetch(`/api/jobs?t=${Date.now()}`, { credentials: 'same-origin' })
     if (res.ok) {
-      const parsed = (await res.json()) as Job[]
-      if (Array.isArray(parsed) && parsed.length) return parsed
+      const data = (await res.json()) as { jobs?: Job[] }
+      if (Array.isArray(data.jobs) && data.jobs.length) return data.jobs
     }
   } catch {
     /* fall through */
   }
-  return seedJobs
+
+  try {
+    const res = await fetch(`/jobs.json?t=${Date.now()}`)
+    if (res.ok) {
+      const parsed = (await res.json()) as Job[]
+      if (Array.isArray(parsed) && parsed.length) return parsed.filter((j) => j.active !== false)
+    }
+  } catch {
+    /* fall through */
+  }
+
+  return seedJobs.filter((j) => j.active)
 }

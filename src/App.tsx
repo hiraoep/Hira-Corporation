@@ -7,12 +7,14 @@ import { Home } from './pages/Home'
 import { Jobs } from './pages/Jobs'
 import { NotFound } from './pages/NotFound'
 import { Services } from './pages/Services'
+import { Studio } from './pages/Studio'
 import { Training } from './pages/Training'
 
 export default function App() {
   return (
     <BrowserRouter>
       <Routes>
+        <Route path="/studio" element={<Studio />} />
         <Route element={<Layout />}>
           <Route index element={<Home />} />
           <Route path="hiring" element={<Hiring />} />
@@ -21,7 +23,7 @@ export default function App() {
           <Route path="services" element={<Services />} />
           <Route path="about" element={<About />} />
           <Route path="contact" element={<Contact />} />
-          <Route path="admin" element={<Navigate to="/" replace />} />
+          <Route path="admin" element={<Navigate to="/studio" replace />} />
           <Route path="submit-cv" element={<Navigate to="/jobs" replace />} />
           <Route path="work" element={<Navigate to="/jobs" replace />} />
           <Route path="*" element={<NotFound />} />

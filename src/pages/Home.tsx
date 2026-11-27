@@ -8,6 +8,7 @@ import {
   services,
   stats,
   trustBadges,
+  trustPillars,
 } from '../data/content'
 import { loadJobsAsync, type Job } from '../lib/jobsStore'
 import { useEffect, useState } from 'react'
@@ -107,6 +108,41 @@ export function Home() {
         </div>
       </section>
 
+      <section className="border-b border-gray-100 bg-white py-14 md:py-16">
+        <div className="container-site">
+          <SectionHeading
+            eyebrow="Trust & compliance"
+            title="Licensed, verifiable, and built for Gulf employers"
+            description="Every placement is backed by official OEP licensing, trade testing, and transparent communication."
+          />
+          <div className="mt-10 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+            {trustPillars.map((pillar) => {
+              const external = pillar.href.startsWith('http')
+              const className =
+                'group rounded-[var(--radius-md)] border border-gray-100 bg-gray-50 p-5 transition hover:border-gold/40 hover:bg-white hover:shadow-[var(--shadow-card)]'
+              const inner = (
+                <>
+                  <h3 className="font-heading text-[18px] font-semibold text-navy">{pillar.title}</h3>
+                  <p className="mt-2 text-[13px] leading-relaxed text-gray-600">{pillar.body}</p>
+                  <span className="mt-4 inline-flex text-[13px] font-semibold text-blue group-hover:text-navy">
+                    {pillar.cta} →
+                  </span>
+                </>
+              )
+              return external ? (
+                <a key={pillar.title} href={pillar.href} target="_blank" rel="noreferrer" className={className}>
+                  {inner}
+                </a>
+              ) : (
+                <Link key={pillar.title} to={pillar.href} className={className}>
+                  {inner}
+                </Link>
+              )
+            })}
+          </div>
+        </div>
+      </section>
+
       <section className="bg-gray-50 py-16 md:py-24">
         <div className="container-site grid items-center gap-12 lg:grid-cols-2">
           <div>
@@ -122,6 +158,14 @@ export function Home() {
               <Link to="/about" className="btn-navy">
                 About our licence
               </Link>
+              <a
+                href={company.linkedinUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center justify-center rounded-full border border-gray-200 px-5 py-3 text-[14px] font-semibold text-navy hover:border-gold"
+              >
+                LinkedIn
+              </a>
             </div>
           </div>
           <div className="overflow-hidden rounded-[var(--radius-lg)] shadow-[var(--shadow-card)]">

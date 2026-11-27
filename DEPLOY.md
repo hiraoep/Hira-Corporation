@@ -1,73 +1,58 @@
-# Go live on Cloudflare — hiraoep.com
+# Deploy Hira Corporation (hiraoep.com)
 
-## Fast path (already started for you)
+## Live URLs
 
-The site was deployed to a **temporary Cloudflare Worker**. You must claim it within **60 minutes** or it expires.
+- Website: https://hiraoep.com  
+- Job Studio (staff only): https://hiraoep.com/studio  
+- LinkedIn: https://www.linkedin.com/company/hira-corporation  
+- GitHub: https://github.com/hiraoep/Hira-Corporation  
 
-1. Open the **Claim URL** (from the agent message / chat)
-2. Sign in with the **same Cloudflare account** that owns `hiraoep.com`
-3. Complete the claim prompts
+## Job Studio (secure admin)
 
-After claim:
+Jobs published in Studio are stored in Cloudflare KV and appear on `/jobs` immediately.
 
-1. Dashboard → **Workers & Pages** → worker **`hiraoep`**
-2. **Settings → Domains & Routes → Add** → Custom Domain → `hiraoep.com` (and `www` if needed)
-3. Turn off **GitHub Pages** custom domain on the empty repo (it currently breaks DNS with error 522)
+### One-time Cloudflare setup (Pages project)
 
-Preview (temporary, may show a Cloudflare browser check):  
-https://hiraoep.congruous-runner.workers.dev
+1. Open **Workers & Pages → hira-corporation (or your Pages project) → Settings → Functions**
+2. **KV namespace bindings** → Add binding  
+   - Variable name: `STORE`  
+   - Create a new KV namespace (e.g. `hira-jobs`)
+3. **Environment variables (Secrets)** → Add:
 
----
+| Name | Value |
+| --- | --- |
+| `ADMIN_USERNAME` | `hiraadmin` |
+| `ADMIN_PASSWORD` | *(the password shared privately by the agent)* |
+| `SESSION_SECRET` | *(long random string shared privately)* |
 
-## Push code to GitHub (`hiraoep/Hira-Corporation`)
+4. Redeploy / retry deployment after saving bindings.
 
-This environment cannot push to the `hiraoep` GitHub account (no login for that user).
+### Security model
 
-### Option 1 — Upload ZIP (easiest)
+- Password is **never** stored in the GitHub repo  
+- HttpOnly + Secure + SameSite cookies  
+- HMAC-signed session tokens in KV  
+- Login rate limiting  
+- Same-origin checks on write actions  
 
-1. Download [hiraoep-site-source.zip](/opt/cursor/artifacts/hiraoep-site-source.zip)
-2. On GitHub → `hiraoep/Hira-Corporation` → **Add file → Upload files**
-3. Upload and commit to `main`
-
-### Option 2 — Git from your PC
+## Push / build
 
 ```bash
-# unzip hiraoep-site-source.zip into a folder, then:
-cd <folder>
-git init
+npm install
+npm run build
 git add .
-git commit -m "Initial Hira Corporation website"
-git branch -M main
-git remote add origin https://github.com/hiraoep/Hira-Corporation.git
-git push -u origin main
+git commit -m "Update site"
+git push origin main
 ```
 
-Also: **GitHub → Settings → Pages → remove custom domain / disable Pages**.  
-Hosting should be Cloudflare Workers/Pages only.
+Cloudflare Pages should rebuild from GitHub automatically.
 
----
+## Worker deploy (optional alternative)
 
-## Alternative: Cloudflare Pages from Git
-
-After the repo has code:
-
-1. [Workers & Pages](https://dash.cloudflare.com/?to=/:account/workers-and-pages) → **Create** → **Pages** → **Connect to Git**
-2. Select **`hiraoep/Hira-Corporation`**
-3. Build: `npm run build` · Output: `dist` · Node: `20`
-4. Custom domains → add `hiraoep.com`
-
-For SPA routing on Pages, add `public/_redirects` with:
-
-```
-/*    /index.html   200
+```bash
+npm run deploy
+npx wrangler secret put ADMIN_PASSWORD
+npx wrangler secret put SESSION_SECRET
 ```
 
-(Workers SPA uses `not_found_handling` in `wrangler.toml` instead.)
-
----
-
-## Direct Upload (Pages, no Git)
-
-1. Download [hiraoep-pages-dist.zip](/opt/cursor/artifacts/hiraoep-pages-dist.zip)
-2. Unzip → Dashboard → Pages → **Upload assets** → project `hiraoep`
-3. Attach `hiraoep.com`
+Then attach `hiraoep.com` to the Worker if you host via Workers instead of Pages.

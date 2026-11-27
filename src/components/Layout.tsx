@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 import { company, navLinks } from '../data/content'
+import { Logo } from './Logo'
 
 export function Layout() {
   const [open, setOpen] = useState(false)
@@ -8,7 +9,7 @@ export function Layout() {
 
   useEffect(() => {
     setOpen(false)
-    window.scrollTo(0, 0)
+    window.scrollTo({ top: 0, behavior: 'smooth' })
   }, [location.pathname])
 
   return (
@@ -18,9 +19,18 @@ export function Layout() {
           <p>
             Govt. Licensed OEP <span className="font-semibold text-gold">#{company.licenceShort}</span>
             <span className="mx-2 opacity-40">·</span>
-            50+ Trade Test Centers Across Pakistan
+            Verify on BEOE · 50+ Trade Test Centers
           </p>
           <div className="flex flex-wrap items-center gap-3">
+            <a
+              href={company.linkedinUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="hover:text-gold"
+              aria-label="Hira Corporation on LinkedIn"
+            >
+              LinkedIn
+            </a>
             <a href={`tel:${company.whatsapp}`} className="hover:text-gold">
               {company.whatsappDisplay}
             </a>
@@ -37,19 +47,9 @@ export function Layout() {
       </div>
 
       <header className="sticky top-0 z-50 border-b border-gray-100 bg-white/95 shadow-[var(--shadow-header)] backdrop-blur">
-        <div className="container-site flex items-center justify-between gap-4 py-3.5 md:py-4">
-          <Link to="/" className="flex min-w-0 items-center gap-3">
-            <span className="flex h-10 w-10 items-center justify-center rounded-full bg-navy font-heading text-sm font-bold text-gold">
-              HC
-            </span>
-            <span className="min-w-0">
-              <span className="block font-heading text-[17px] font-bold leading-tight text-navy md:text-[19px]">
-                Hira Corporation
-              </span>
-              <span className="block text-[11px] font-medium uppercase tracking-[0.14em] text-gray-600">
-                OEP #{company.licenceShort}
-              </span>
-            </span>
+        <div className="container-site flex items-center justify-between gap-4 py-3 md:py-3.5">
+          <Link to="/" className="min-w-0">
+            <Logo />
           </Link>
 
           <nav className="hidden items-center gap-6 xl:flex" aria-label="Primary">
@@ -94,6 +94,14 @@ export function Layout() {
                   {link.label}
                 </NavLink>
               ))}
+              <a
+                href={company.linkedinUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="text-[15px] font-medium text-navy"
+              >
+                LinkedIn
+              </a>
               <Link to="/hiring" className="btn-primary mt-2 w-fit">
                 Hire workers
               </Link>
@@ -109,11 +117,29 @@ export function Layout() {
       <footer className="bg-navy text-white">
         <div className="container-site grid gap-10 py-14 md:grid-cols-[1.4fr_1fr_1fr]">
           <div>
-            <p className="font-heading text-2xl font-bold">Hira Corporation</p>
-            <p className="mt-3 max-w-sm text-[14px] leading-relaxed text-white/65">{company.description}</p>
+            <Logo light />
+            <p className="mt-4 max-w-sm text-[14px] leading-relaxed text-white/65">{company.description}</p>
             <p className="mt-5 inline-flex rounded-full border border-gold/40 px-3 py-1.5 text-[12px] font-semibold text-gold">
               Licence #{company.licenceShort} · Valid until {company.licenceExpiry}
             </p>
+            <div className="mt-5 flex flex-wrap gap-3">
+              <a
+                href={company.linkedinUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="rounded-full border border-white/20 px-3 py-1.5 text-[12px] font-semibold text-white/80 hover:border-gold hover:text-gold"
+              >
+                LinkedIn
+              </a>
+              <a
+                href={company.beoeUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="rounded-full border border-white/20 px-3 py-1.5 text-[12px] font-semibold text-white/80 hover:border-gold hover:text-gold"
+              >
+                Verify on BEOE
+              </a>
+            </div>
           </div>
           <div>
             <p className="text-[12px] font-semibold uppercase tracking-[0.16em] text-gold">Explore</p>

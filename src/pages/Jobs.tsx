@@ -5,11 +5,28 @@ import { loadJobsAsync, type Job } from '../lib/jobsStore'
 
 export function Jobs() {
   const [jobs, setJobs] = useState<Job[]>([])
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState('')
   const [query, setQuery] = useState('')
   const [country, setCountry] = useState('all')
 
   useEffect(() => {
-    void loadJobsAsync().then((all) => setJobs(all.filter((j) => j.active)))
+    let alive = true
+    void (async () => {
+      setLoading(true)
+      setError('')
+      try {
+        const all = await loadJobsAsync()
+        if (alive) setJobs(all.filter((j) => j.active))
+      } catch {
+        if (alive) setError('Could not load jobs. Please refresh and try again.')
+      } finally {
+        if (alive) setLoading(false)
+      }
+    })()
+    return () => {
+      alive = false
+    }
   }, [])
 
   const countries = useMemo(
@@ -70,7 +87,16 @@ export function Jobs() {
 
       <section className="bg-gray-50 py-12 md:py-16">
         <div className="container-site">
-          {filtered.length === 0 ? (
+          {loading ? (
+            <div className="rounded-[var(--radius-lg)] bg-white p-10 text-center shadow-[var(--shadow-card)]">
+              <p className="text-[14px] text-gray-600">Loading live openings…</p>
+            </div>
+          ) : error ? (
+            <div className="rounded-[var(--radius-lg)] bg-white p-10 text-center shadow-[var(--shadow-card)]">
+              <h2 className="font-heading text-[24px] font-semibold text-navy">Something went wrong</h2>
+              <p className="mt-3 text-[14px] text-gray-600">{error}</p>
+            </div>
+          ) : filtered.length === 0 ? (
             <div className="rounded-[var(--radius-lg)] bg-white p-10 text-center shadow-[var(--shadow-card)]">
               <h2 className="font-heading text-[24px] font-semibold text-navy">No jobs match your filters</h2>
               <p className="mt-3 text-[14px] text-gray-600">
@@ -97,6 +123,7 @@ export function Jobs() {
                       src={`https://flagcdn.com/w40/${job.countryCode}.png`}
                       alt=""
                       className="mt-1 h-6 w-8 rounded-sm object-cover"
+                      loading="lazy"
                     />
                     <div>
                       <p className="text-[12px] font-medium uppercase tracking-[0.12em] text-gray-400">
@@ -141,6 +168,14 @@ export function Jobs() {
               <Link to="/contact" className="btn-navy">
                 Contact office
               </Link>
+              <a
+                href={company.linkedinUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center justify-center rounded-full border border-gray-200 px-5 py-3 text-[14px] font-semibold text-navy hover:border-gold"
+              >
+                LinkedIn
+              </a>
             </div>
           </div>
         </div>

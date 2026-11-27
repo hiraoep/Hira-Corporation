@@ -1,6 +1,10 @@
 # Hira Corporation — OEP Website
 
-Government-licensed **Overseas Employment Promoter (OEP #1061/RWP)** website (navy/gold recruitment UI, Inter + Libre Franklin).
+Government-licensed **Overseas Employment Promoter (OEP #1061/RWP)** website.
+
+**Live:** https://hiraoep.com  
+**LinkedIn:** https://www.linkedin.com/company/hira-corporation  
+**Job Studio:** https://hiraoep.com/studio  
 
 ## Official BEOE details
 
@@ -14,33 +18,30 @@ Government-licensed **Overseas Employment Promoter (OEP #1061/RWP)** website (na
 | WhatsApp / Mobile | +92 349 0307920 |
 | Office phone | 051-5960641 |
 
-## Visitor paths (homepage)
+## Features
 
-1. **Hiring** — employers request manpower  
-2. **Gulf Jobs** — candidates browse openings  
-3. **Technical Training Centers** — 50+ trade test centers across Pakistan  
+- Hiring / Gulf Jobs / Training Centers visitor paths  
+- Live job portal fed by secure Job Studio  
+- Apply → Google Form  
+- BEOE trust signals + LinkedIn  
 
-## Job portal
-
-- Public jobs: `/jobs` (data from `public/jobs.json`)  
-- **Apply** opens Google Form: https://forms.gle/AfB2p3413NBKN6ex9  
-- To add or change openings, update `public/jobs.json` and redeploy  
-
-## Local run
+## Local development
 
 ```bash
 npm install
-npm run dev
+npm run dev          # frontend on :3847
+npm run dev:worker   # full API + site on :8788
 ```
 
-## Deploy (Cloudflare Workers)
+## Job Studio
 
-```bash
-npm run build
-npx wrangler login   # once, on your machine
-npm run deploy
-```
+Staff login at `/studio`. Published jobs are stored in Cloudflare KV and show on `/jobs` immediately.
 
-Then attach custom domain `hiraoep.com` on the Worker in the Cloudflare dashboard.
+Configure Cloudflare secrets (never commit passwords):
 
-See `DEPLOY.md` for GitHub + domain steps.
+- `ADMIN_USERNAME`
+- `ADMIN_PASSWORD`
+- `SESSION_SECRET`
+- KV binding name: `STORE`
+
+See `DEPLOY.md`.

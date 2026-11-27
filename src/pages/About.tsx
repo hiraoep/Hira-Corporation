@@ -51,14 +51,24 @@ export function About() {
               </tbody>
             </table>
           </div>
-          <a
-            href={company.beoeUrl}
-            target="_blank"
-            rel="noreferrer"
-            className="mt-6 inline-flex text-[14px] font-semibold text-blue hover:underline"
-          >
-            Verify on BEOE website →
-          </a>
+          <div className="mt-6 flex flex-wrap gap-4">
+            <a
+              href={company.beoeUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex text-[14px] font-semibold text-blue hover:underline"
+            >
+              Verify on BEOE website →
+            </a>
+            <a
+              href={company.linkedinUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex text-[14px] font-semibold text-blue hover:underline"
+            >
+              Hira Corporation on LinkedIn →
+            </a>
+          </div>
         </div>
       </section>
 

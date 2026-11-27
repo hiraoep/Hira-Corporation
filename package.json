@@ -8,7 +8,9 @@
     "build": "tsc -b && vite build",
     "lint": "oxlint",
     "preview": "vite preview",
-    "deploy": "npm run build && wrangler deploy"
+    "dev:worker": "npm run build && wrangler dev --port 8788",
+    "deploy": "npm run build && rm -f dist/_redirects && wrangler deploy",
+    "deploy:secrets": "wrangler secret put ADMIN_PASSWORD && wrangler secret put SESSION_SECRET"
   },
   "dependencies": {
     "react": "^19.3.1",
@@ -24,6 +26,7 @@
     "oxlint": "^1.94.0",
     "tailwindcss": "^4.3.5",
     "typescript": "~7.0.2",
-    "vite": "^8.4.0"
+    "vite": "^8.4.0",
+    "wrangler": "^4.168.0"
   }
 }

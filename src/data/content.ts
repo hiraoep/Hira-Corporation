@@ -20,6 +20,7 @@ export const company = {
   whatsappLink: 'https://wa.me/923490307920',
   address: 'Office No. 10-A, 1st Floor, Al-Falah Askaria, Committee Chowk, Rawalpindi, Punjab',
   applyFormUrl: 'https://forms.gle/AfB2p3413NBKN6ex9',
+  linkedinUrl: 'https://www.linkedin.com/company/hira-corporation',
   hours: {
     weekdays: 'Monday – Saturday, 9:00 AM – 6:00 PM',
     friday: 'Friday: 9:00 AM – 12:30 PM, 2:30 PM – 6:00 PM',
@@ -75,6 +76,33 @@ export const trustBadges = [
   'BEOE Registered',
   '50+ Trade Test Centers',
   'Fast Manpower Provider',
+]
+
+export const trustPillars = [
+  {
+    title: 'Verify us on BEOE',
+    body: `Licence #${company.licenceShort} is listed on the official Bureau of Emigration & Overseas Employment OEP register.`,
+    href: company.beoeUrl,
+    cta: 'Open BEOE list',
+  },
+  {
+    title: 'Valid until 2028',
+    body: `Our promoter licence status is Valid, with expiry ${company.licenceExpiry}, under proprietor ${company.proprietor}.`,
+    href: '/about',
+    cta: 'View licence details',
+  },
+  {
+    title: 'Trade-tested manpower',
+    body: 'Candidates can be verified through our network of 50+ technical trade test centers across Pakistan before deployment.',
+    href: '/training',
+    cta: 'See training network',
+  },
+  {
+    title: 'Follow on LinkedIn',
+    body: 'Company updates, hiring calls, and official announcements from Hira Corporation.',
+    href: company.linkedinUrl,
+    cta: 'LinkedIn page',
+  },
 ]
 
 export const services = [
