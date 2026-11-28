@@ -86,9 +86,9 @@ export function TeamSection({ showLink = true }: { showLink?: boolean }) {
           align="center"
           eyebrow="Our team"
           title="Leadership that stands behind every placement"
-          description="Licensed ownership and hands-on management — one accountable team for Gulf manpower."
+          description="Licensed ownership, operations leadership, and technical trade-test coordination — one accountable team for Gulf manpower."
         />
-        <div className="mt-12 grid gap-8 md:grid-cols-2">
+        <div className="mt-12 grid gap-8 md:grid-cols-2 xl:grid-cols-3">
           {leadership.team.map((member) => (
             <article key={member.name} className="overflow-hidden rounded-[var(--radius-lg)] bg-white shadow-[var(--shadow-card)]">
               <div className="aspect-[4/3] overflow-hidden bg-navy">

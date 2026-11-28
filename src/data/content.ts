@@ -318,5 +318,11 @@ export const leadership = {
       focus: 'Operations, Gulf hiring & candidate experience',
       image: '/images/team/ceo-salaar-khan.jpg',
     },
+    {
+      name: 'Shahzad Hussain',
+      role: 'Head of Technical Manpower & Trade Testing',
+      focus: 'Technical workforce assessment and nationwide coordination with 50+ trade test centers',
+      image: '/images/team/shahzad-hussain.jpg',
+    },
   ],
 }
