@@ -38,9 +38,12 @@ export async function createJob(env: Env, input: JobInput): Promise<Job> {
     country: input.country.trim(),
     countryCode: input.countryCode.trim().toLowerCase(),
     sector: input.sector.trim(),
+    trade: input.trade.trim(),
     salary: input.salary.trim(),
+    vacancies: Math.max(1, Math.floor(input.vacancies || 1)),
     type: input.type.trim(),
     description: input.description.trim(),
+    closingDate: input.closingDate?.trim() || undefined,
     active: input.active !== false,
     createdAt: now,
     updatedAt: now,
@@ -61,9 +64,16 @@ export async function updateJob(env: Env, id: string, input: Partial<JobInput>):
     country: input.country?.trim() ?? current.country,
     countryCode: input.countryCode?.trim().toLowerCase() ?? current.countryCode,
     sector: input.sector?.trim() ?? current.sector,
+    trade: input.trade?.trim() ?? current.trade ?? '',
     salary: input.salary?.trim() ?? current.salary,
+    vacancies:
+      typeof input.vacancies === 'number' && Number.isFinite(input.vacancies)
+        ? Math.max(1, Math.floor(input.vacancies))
+        : (current.vacancies ?? 1),
     type: input.type?.trim() ?? current.type,
     description: input.description?.trim() ?? current.description,
+    closingDate:
+      input.closingDate !== undefined ? input.closingDate.trim() || undefined : current.closingDate,
     active: typeof input.active === 'boolean' ? input.active : current.active,
     updatedAt: new Date().toISOString(),
   }

@@ -16,9 +16,12 @@ type JobForm = {
   country: string
   countryCode: string
   sector: string
+  trade: string
   salary: string
+  vacancies: string
   type: string
   description: string
+  closingDate: string
   active: boolean
 }
 
@@ -27,9 +30,12 @@ const emptyForm: JobForm = {
   country: 'Saudi Arabia',
   countryCode: 'sa',
   sector: '',
+  trade: '',
   salary: '',
+  vacancies: '1',
   type: 'Free recruitment',
   description: '',
+  closingDate: '',
   active: true,
 }
 
@@ -112,9 +118,12 @@ export function Studio() {
       country: job.country,
       countryCode: job.countryCode,
       sector: job.sector,
+      trade: job.trade || job.sector,
       salary: job.salary,
+      vacancies: String(job.vacancies || 1),
       type: job.type,
       description: job.description,
+      closingDate: job.closingDate || '',
       active: job.active,
     })
     window.scrollTo({ top: 0, behavior: 'smooth' })
@@ -129,7 +138,11 @@ export function Studio() {
     e.preventDefault()
     setError('')
     setBusy(true)
-    const payload = { ...form }
+    const payload = {
+      ...form,
+      vacancies: Number(form.vacancies) || 1,
+      closingDate: form.closingDate || undefined,
+    }
     const path = editingId ? `/api/admin/jobs/${encodeURIComponent(editingId)}` : '/api/admin/jobs'
     const { ok, data } = await api<{ error?: string; job?: Job }>(path, {
       method: editingId ? 'PUT' : 'POST',
@@ -154,9 +167,12 @@ export function Studio() {
         country: job.country,
         countryCode: job.countryCode,
         sector: job.sector,
+        trade: job.trade || job.sector,
         salary: job.salary,
+        vacancies: job.vacancies || 1,
         type: job.type,
         description: job.description,
+        closingDate: job.closingDate || undefined,
         active: !job.active,
       }),
     })
@@ -322,6 +338,28 @@ export function Studio() {
               </Field>
             </div>
             <div className="grid gap-4 md:grid-cols-2">
+              <Field label="Trade">
+                <input
+                  required
+                  value={form.trade}
+                  onChange={(e) => setForm((f) => ({ ...f, trade: e.target.value }))}
+                  className="field"
+                  placeholder="Welding / Electrical / HVAC"
+                />
+              </Field>
+              <Field label="Vacancies">
+                <input
+                  required
+                  type="number"
+                  min={1}
+                  value={form.vacancies}
+                  onChange={(e) => setForm((f) => ({ ...f, vacancies: e.target.value }))}
+                  className="field"
+                  placeholder="10"
+                />
+              </Field>
+            </div>
+            <div className="grid gap-4 md:grid-cols-2">
               <Field label="Salary">
                 <input
                   required
@@ -341,6 +379,14 @@ export function Studio() {
                 />
               </Field>
             </div>
+            <Field label="Closing date (optional)">
+              <input
+                type="date"
+                value={form.closingDate}
+                onChange={(e) => setForm((f) => ({ ...f, closingDate: e.target.value }))}
+                className="field"
+              />
+            </Field>
             <Field label="Description">
               <textarea
                 required
@@ -386,10 +432,14 @@ export function Studio() {
                   <div className="flex items-start justify-between gap-3">
                     <div>
                       <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-gray-400">
-                        {job.country} · {job.sector}
+                        {job.country} · {job.trade || job.sector}
                       </p>
                       <h3 className="mt-1 font-heading text-[18px] font-semibold text-navy">{job.title}</h3>
-                      <p className="mt-1 text-[13px] text-gray-600">{job.salary}</p>
+                      <p className="mt-1 text-[13px] text-gray-600">
+                        {job.salary}
+                        {job.vacancies ? ` · ${job.vacancies} vacancies` : ''}
+                        {job.closingDate ? ` · closes ${job.closingDate}` : ''}
+                      </p>
                     </div>
                     <span
                       className={`rounded-full px-2.5 py-1 text-[11px] font-semibold ${

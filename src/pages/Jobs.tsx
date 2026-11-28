@@ -3,6 +3,33 @@ import { Link } from 'react-router-dom'
 import { company } from '../data/content'
 import { loadJobsAsync, type Job } from '../lib/jobsStore'
 
+function jobWhatsAppLink(job: Job) {
+  const text = [
+    `Assalam o Alaikum — I want to apply for:`,
+    `${job.title} (${job.country})`,
+    `Trade: ${job.trade || job.sector}`,
+    `Salary: ${job.salary}`,
+    job.vacancies ? `Vacancies: ${job.vacancies}` : '',
+    `From: hiraoep.com/jobs`,
+  ]
+    .filter(Boolean)
+    .join('\n')
+  return `${company.whatsappLink}?text=${encodeURIComponent(text)}`
+}
+
+function formatClosing(date?: string) {
+  if (!date) return null
+  try {
+    return new Date(`${date}T00:00:00`).toLocaleDateString('en-GB', {
+      day: 'numeric',
+      month: 'short',
+      year: 'numeric',
+    })
+  } catch {
+    return date
+  }
+}
+
 export function Jobs() {
   const [jobs, setJobs] = useState<Job[]>([])
   const [loading, setLoading] = useState(true)
@@ -40,6 +67,7 @@ export function Jobs() {
       !q ||
       job.title.toLowerCase().includes(q) ||
       job.sector.toLowerCase().includes(q) ||
+      (job.trade || '').toLowerCase().includes(q) ||
       job.country.toLowerCase().includes(q)
     const matchesCountry = country === 'all' || job.country === country
     return matchesQuery && matchesCountry
@@ -56,9 +84,21 @@ export function Jobs() {
             Open jobs across the Gulf
           </h1>
           <p className="mt-5 max-w-2xl text-[16px] text-white/75 md:text-[18px]">
-            Browse vacancies posted by Hira Corporation. Click Apply to open our official Google Form
-            and submit your application.
+            Browse vacancies posted by Hira Corporation (OEP #{company.licenceShort}). Apply via our
+            official Google Form or WhatsApp the office — never pay unlicensed agents.
           </p>
+        </div>
+      </section>
+
+      <section className="border-b border-amber-200 bg-amber-50 py-3">
+        <div className="container-site text-[13px] text-navy/80 md:text-[14px]">
+          <strong className="font-semibold text-navy">Official channels only:</strong> Apply through
+          this website, WhatsApp {company.whatsappDisplay}, or our Rawalpindi office. Hira Corporation
+          has no sub-agents. Verify OEP #{company.licenceShort} on{' '}
+          <a href={company.beoeUrl} target="_blank" rel="noreferrer" className="font-semibold text-blue underline">
+            BEOE
+          </a>
+          .
         </div>
       </section>
 
@@ -67,7 +107,7 @@ export function Jobs() {
           <input
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search job title, sector, country…"
+            placeholder="Search job title, trade, sector, country…"
             className="w-full rounded-full border border-gray-200 px-5 py-3 text-[14px] outline-none focus:border-gold md:flex-1"
           />
           <select
@@ -113,53 +153,74 @@ export function Jobs() {
             </div>
           ) : (
             <div className="grid gap-4">
-              {filtered.map((job) => (
-                <article
-                  key={job.id}
-                  className="flex flex-col gap-4 rounded-[var(--radius-md)] bg-white p-5 shadow-[var(--shadow-card)] md:flex-row md:items-center md:justify-between md:p-6"
-                >
-                  <div className="flex items-start gap-4">
-                    <img
-                      src={`https://flagcdn.com/w40/${job.countryCode}.png`}
-                      alt=""
-                      className="mt-1 h-6 w-8 rounded-sm object-cover"
-                      loading="lazy"
-                    />
-                    <div>
-                      <p className="text-[12px] font-medium uppercase tracking-[0.12em] text-gray-400">
-                        {job.sector} · {job.country}
-                      </p>
-                      <h2 className="mt-1 font-heading text-[22px] font-semibold text-navy">{job.title}</h2>
-                      <p className="mt-2 text-[14px] text-gray-600">{job.description}</p>
-                      <div className="mt-3 flex flex-wrap gap-2">
-                        <span className="rounded-full bg-gold-light px-3 py-1 text-[12px] font-semibold text-navy">
-                          {job.salary}
-                        </span>
-                        <span className="rounded-full bg-gray-100 px-3 py-1 text-[12px] font-medium text-gray-600">
-                          {job.type}
-                        </span>
+              {filtered.map((job) => {
+                const closing = formatClosing(job.closingDate)
+                return (
+                  <article
+                    key={job.id}
+                    className="flex flex-col gap-5 rounded-[var(--radius-md)] bg-white p-5 shadow-[var(--shadow-card)] md:flex-row md:items-center md:justify-between md:p-6"
+                  >
+                    <div className="flex items-start gap-4">
+                      <img
+                        src={`https://flagcdn.com/w40/${job.countryCode}.png`}
+                        alt=""
+                        className="mt-1 h-6 w-8 rounded-sm object-cover"
+                        loading="lazy"
+                      />
+                      <div>
+                        <p className="text-[12px] font-medium uppercase tracking-[0.12em] text-gray-400">
+                          {job.country} · {job.trade || job.sector}
+                        </p>
+                        <h2 className="mt-1 font-heading text-[22px] font-semibold text-navy">{job.title}</h2>
+                        <p className="mt-2 text-[14px] text-gray-600">{job.description}</p>
+                        <div className="mt-3 flex flex-wrap gap-2">
+                          <span className="rounded-full bg-gold-light px-3 py-1 text-[12px] font-semibold text-navy">
+                            {job.salary}
+                          </span>
+                          <span className="rounded-full bg-gray-100 px-3 py-1 text-[12px] font-medium text-gray-600">
+                            {job.vacancies || 1} vacancies
+                          </span>
+                          <span className="rounded-full bg-gray-100 px-3 py-1 text-[12px] font-medium text-gray-600">
+                            {job.type}
+                          </span>
+                          {closing && (
+                            <span className="rounded-full bg-navy/5 px-3 py-1 text-[12px] font-medium text-navy">
+                              Closes {closing}
+                            </span>
+                          )}
+                        </div>
                       </div>
                     </div>
-                  </div>
-                  <a
-                    href={company.applyFormUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="btn-primary shrink-0"
-                  >
-                    Apply now
-                  </a>
-                </article>
-              ))}
+                    <div className="flex shrink-0 flex-col gap-2 sm:flex-row md:flex-col">
+                      <a
+                        href={company.applyFormUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="btn-primary"
+                      >
+                        Apply now
+                      </a>
+                      <a
+                        href={jobWhatsAppLink(job)}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center justify-center rounded-full bg-[#25D366] px-5 py-3 text-[13px] font-semibold text-white hover:brightness-95"
+                      >
+                        WhatsApp apply
+                      </a>
+                    </div>
+                  </article>
+                )
+              })}
             </div>
           )}
 
           <div className="mt-10 rounded-[var(--radius-lg)] border border-gray-200 bg-white p-6 md:p-8">
             <h3 className="font-heading text-[22px] font-semibold text-navy">How to apply</h3>
             <p className="mt-3 max-w-3xl text-[14px] leading-relaxed text-gray-600">
-              Click <strong>Apply now</strong> on any job. You will be redirected to our Google Form
-              ({company.applyFormUrl}). Keep passport, CNIC, experience certificates, and trade test
-              records ready. Or WhatsApp {company.whatsappDisplay} / visit our Rawalpindi office.
+              Click <strong>Apply now</strong> for the Google Form, or <strong>WhatsApp apply</strong> to
+              message our office with the job title pre-filled. Keep passport, CNIC, experience
+              certificates, and trade test records ready.
             </p>
             <div className="mt-5 flex flex-wrap gap-3">
               <a href={company.applyFormUrl} target="_blank" rel="noreferrer" className="btn-primary">

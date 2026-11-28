@@ -40,24 +40,35 @@ function parseJobInput(body: Record<string, unknown>): JobInput | string {
   const country = String(body.country || '').trim()
   const countryCode = String(body.countryCode || '').trim().toLowerCase()
   const sector = String(body.sector || '').trim()
+  const trade = String(body.trade || body.sector || '').trim()
   const salary = String(body.salary || '').trim()
   const type = String(body.type || '').trim()
   const description = String(body.description || '').trim()
+  const closingDate = String(body.closingDate || '').trim()
+  const vacanciesRaw = Number(body.vacancies)
+  const vacancies = Number.isFinite(vacanciesRaw) && vacanciesRaw > 0 ? Math.floor(vacanciesRaw) : 1
   if (!title || title.length > 120) return 'Title is required (max 120 chars).'
   if (!country || country.length > 60) return 'Country is required.'
   if (!/^[a-z]{2}$/.test(countryCode)) return 'Country code must be 2 letters (e.g. sa, ae).'
   if (!sector || sector.length > 80) return 'Sector is required.'
+  if (!trade || trade.length > 80) return 'Trade is required.'
   if (!salary || salary.length > 80) return 'Salary is required.'
   if (!type || type.length > 80) return 'Type is required.'
   if (!description || description.length > 2000) return 'Description is required (max 2000 chars).'
+  if (closingDate && !/^\d{4}-\d{2}-\d{2}$/.test(closingDate)) {
+    return 'Closing date must be YYYY-MM-DD.'
+  }
   return {
     title,
     country,
     countryCode,
     sector,
+    trade,
     salary,
+    vacancies,
     type,
     description,
+    closingDate: closingDate || undefined,
     active: body.active !== false,
   }
 }
@@ -171,15 +182,29 @@ export async function handleApi(request: Request, env: Env): Promise<Response> {
 
       if (method === 'PUT') {
         const body = (await request.json().catch(() => ({}))) as Record<string, unknown>
-        if (body.title || body.country || body.countryCode || body.sector || body.salary || body.type || body.description) {
+        if (
+          body.title ||
+          body.country ||
+          body.countryCode ||
+          body.sector ||
+          body.trade ||
+          body.salary ||
+          body.type ||
+          body.description ||
+          body.vacancies != null ||
+          body.closingDate
+        ) {
           const parsed = parseJobInput({
             title: body.title,
             country: body.country,
             countryCode: body.countryCode,
             sector: body.sector,
+            trade: body.trade,
             salary: body.salary,
+            vacancies: body.vacancies,
             type: body.type,
             description: body.description,
+            closingDate: body.closingDate,
             active: body.active,
           })
           if (typeof parsed === 'string') return json({ error: parsed }, { status: 400 })

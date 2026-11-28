@@ -9,7 +9,10 @@
     "type": "Free recruitment",
     "description": "Industrial maintenance role for Gulf facility. Trade test preferred.",
     "active": true,
-    "createdAt": "2026-11-26T00:00:00.000Z"
+    "createdAt": "2026-11-26T00:00:00.000Z",
+    "trade": "Mechanical",
+    "vacancies": 12,
+    "closingDate": "2026-12-31"
   },
   {
     "id": "elec-tech-sa",
@@ -21,7 +24,10 @@
     "type": "Free recruitment",
     "description": "Electrical installation and troubleshooting for industrial projects.",
     "active": true,
-    "createdAt": "2026-11-26T00:00:00.000Z"
+    "createdAt": "2026-11-26T00:00:00.000Z",
+    "trade": "Electrical",
+    "vacancies": 20,
+    "closingDate": "2026-12-31"
   },
   {
     "id": "hvac-uae",
@@ -33,7 +39,10 @@
     "type": "Company visa",
     "description": "HVAC installation and service for commercial buildings.",
     "active": true,
-    "createdAt": "2026-11-26T00:00:00.000Z"
+    "createdAt": "2026-11-26T00:00:00.000Z",
+    "trade": "HVAC",
+    "vacancies": 8,
+    "closingDate": "2026-12-20"
   },
   {
     "id": "welder-qa",
@@ -45,7 +54,10 @@
     "type": "Project based",
     "description": "Structural welding for construction and industrial sites.",
     "active": true,
-    "createdAt": "2026-11-26T00:00:00.000Z"
+    "createdAt": "2026-11-26T00:00:00.000Z",
+    "trade": "Welding",
+    "vacancies": 15,
+    "closingDate": "2026-12-15"
   },
   {
     "id": "driver-sa",
@@ -57,7 +69,10 @@
     "type": "Domestic / company",
     "description": "Valid driving licence required. Gulf experience preferred.",
     "active": true,
-    "createdAt": "2026-11-26T00:00:00.000Z"
+    "createdAt": "2026-11-26T00:00:00.000Z",
+    "trade": "Driving",
+    "vacancies": 10,
+    "closingDate": "2026-12-31"
   },
   {
     "id": "cook-sa",
@@ -67,8 +82,11 @@
     "sector": "Hospitality",
     "salary": "SAR 1,200+",
     "type": "Domestic / hotel",
-    "description": "Kitchen staff for hotels and private households.",
+    "description": "Kitchen staff for hotels and private households. Musaned pathway available.",
     "active": true,
-    "createdAt": "2026-11-26T00:00:00.000Z"
+    "createdAt": "2026-11-26T00:00:00.000Z",
+    "trade": "Kitchen",
+    "vacancies": 6,
+    "closingDate": "2026-12-31"
   }
 ]

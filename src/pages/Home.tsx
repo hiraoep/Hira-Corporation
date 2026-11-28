@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { ProofStrip } from '../components/ProofStrip'
 import { SectionHeading } from '../components/SectionHeading'
 import { TeamSection, VisionSection } from '../components/LeadershipBlocks'
 import {
@@ -7,7 +8,6 @@ import {
   landingPaths,
   processSteps,
   services,
-  stats,
   trustBadges,
   trustPillars,
 } from '../data/content'
@@ -99,16 +99,7 @@ export function Home() {
         </div>
       </section>
 
-      <section className="bg-navy text-white">
-        <div className="container-site grid grid-cols-2 gap-6 py-10 md:grid-cols-4 md:gap-8">
-          {stats.map((item) => (
-            <div key={item.label}>
-              <p className="font-heading text-[34px] font-bold text-gold md:text-[40px]">{item.value}</p>
-              <p className="mt-1 text-[13px] text-white/65">{item.label}</p>
-            </div>
-          ))}
-        </div>
-      </section>
+      <ProofStrip />
 
       <section className="border-b border-gray-100 bg-white py-14 md:py-16">
         <div className="container-site">
@@ -257,10 +248,13 @@ export function Home() {
               <article key={job.id} className="flex items-center justify-between gap-4 rounded-[var(--radius-md)] bg-white p-5 shadow-[var(--shadow-card)]">
                 <div>
                   <p className="text-[12px] font-medium uppercase tracking-[0.12em] text-gray-400">
-                    {job.sector} · {job.country}
+                    {job.country} · {job.trade || job.sector}
                   </p>
                   <h3 className="mt-1 font-heading text-[18px] font-semibold text-navy">{job.title}</h3>
-                  <p className="mt-1 text-[14px] font-medium text-blue">{job.salary}</p>
+                  <p className="mt-1 text-[14px] font-medium text-blue">
+                    {job.salary}
+                    {job.vacancies ? ` · ${job.vacancies} seats` : ''}
+                  </p>
                 </div>
                 <a
                   href={company.applyFormUrl}

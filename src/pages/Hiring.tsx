@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { ContactForm } from '../components/ContactForm'
+import { EmployerRfqForm } from '../components/EmployerRfqForm'
 import { SectionHeading } from '../components/SectionHeading'
 import { advantages, company, jobFields, processSteps } from '../data/content'
 
@@ -86,13 +86,24 @@ export function Hiring() {
         <div className="container-site grid gap-10 lg:grid-cols-2">
           <div>
             <SectionHeading
-              eyebrow="Employer desk"
-              title="Send your manpower requirement"
-              description={`WhatsApp ${company.whatsappDisplay} or use the form. We respond during business hours.`}
+              eyebrow="Employer RFQ"
+              title="Send a structured manpower request"
+              description={`Tell us roles, quantity, destination, and timeline. Submit on WhatsApp ${company.whatsappDisplay} or open an email draft — we respond during business hours.`}
             />
+            <ul className="mt-8 space-y-3 text-[14px] text-gray-600">
+              <li>· OEP #{company.licenceShort} · licensed since {company.foundedYear}</li>
+              <li>· Musaned registered for domestic staffing</li>
+              <li>· 50+ trade test centers across Pakistan</li>
+              <li>
+                · Or call{' '}
+                <a href={`tel:${company.phoneTel}`} className="font-semibold text-blue hover:underline">
+                  {company.phoneDisplay}
+                </a>
+              </li>
+            </ul>
           </div>
           <div className="rounded-[var(--radius-lg)] bg-white p-6 shadow-[var(--shadow-card)] md:p-8">
-            <ContactForm variant="employer" />
+            <EmployerRfqForm />
           </div>
         </div>
       </section>

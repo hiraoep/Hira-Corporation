@@ -4,9 +4,12 @@ export type Job = {
   country: string
   countryCode: string
   sector: string
+  trade: string
   salary: string
+  vacancies: number
   type: string
   description: string
+  closingDate?: string
   active: boolean
   createdAt: string
   updatedAt?: string
@@ -17,9 +20,12 @@ export type JobInput = {
   country: string
   countryCode: string
   sector: string
+  trade: string
   salary: string
+  vacancies: number
   type: string
   description: string
+  closingDate?: string
   active?: boolean
 }
 

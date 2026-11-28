@@ -25,6 +25,8 @@ export const company = {
   address: 'Office No. 10-A, 1st Floor, Al-Falah Askaria, Committee Chowk, Rawalpindi, Punjab',
   applyFormUrl: 'https://forms.gle/AfB2p3413NBKN6ex9',
   linkedinUrl: 'https://www.linkedin.com/company/hira-corporation',
+  googleReviewsUrl:
+    'https://www.google.com/search?q=Hira+Corporation+OEP+1061+Rawalpindi+reviews',
   hours: {
     weekdays: 'Monday – Saturday, 9:00 AM – 6:00 PM',
     friday: 'Friday: 9:00 AM – 12:30 PM, 2:30 PM – 6:00 PM',
@@ -73,6 +75,14 @@ export const stats = [
   { value: 'Since 1990', label: 'Overseas employment' },
   { value: '50+', label: 'Trade test centers' },
   { value: 'OEP', label: `Licence #${company.licenceShort}` },
+  { value: 'Musaned', label: 'Saudi domestic platform' },
+]
+
+/** Proof strip facts — only claims we can defend publicly. */
+export const proofStats = [
+  { value: '1990', label: 'Operating since' },
+  { value: '50+', label: 'Trade test centers' },
+  { value: '2028', label: 'Licence valid through' },
   { value: 'Musaned', label: 'Saudi domestic platform' },
 ]
 
