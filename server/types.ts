@@ -29,8 +29,55 @@ export type JobInput = {
   active?: boolean
 }
 
+export type Candidate = {
+  id: string
+  fullName: string
+  fatherName: string
+  phone: string
+  whatsapp: string
+  email: string
+  city: string
+  trade: string
+  experience: string
+  preferredCountry: string
+  passportStatus: string
+  tradeTest: string
+  education: string
+  notes: string
+  source: string
+  jobTitle: string
+  fileName: string
+  fileType: string
+  fileSize: number
+  fileKey: string
+  createdAt: string
+}
+
+export type CandidateInput = {
+  fullName: string
+  fatherName?: string
+  phone: string
+  whatsapp?: string
+  email?: string
+  city: string
+  trade: string
+  experience?: string
+  preferredCountry?: string
+  passportStatus?: string
+  tradeTest?: string
+  education?: string
+  notes?: string
+  source?: string
+  jobTitle?: string
+}
+
 export type Env = {
   STORE?: KVNamespace
+  /** Dedicated KV for CV blobs (used until R2 is enabled). */
+  CV_FILES?: KVNamespace
+  /** Optional R2 bucket for CVs when account has R2 enabled. */
+  CV_R2?: R2Bucket
+  DB?: D1Database
   ASSETS?: Fetcher
   ADMIN_USERNAME?: string
   ADMIN_PASSWORD?: string

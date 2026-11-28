@@ -92,8 +92,8 @@ export function SubmitCv() {
           <div className="rounded-[var(--radius-lg)] bg-white p-6 shadow-[var(--shadow-card)] md:p-8">
             <h2 className="font-heading text-[28px] font-bold text-navy">Candidate profile form</h2>
             <p className="mt-2 text-[14px] text-gray-600">
-              Fill the details below, then send on WhatsApp (attach your CV in chat) or continue to our
-              Google Form to upload documents.
+              Everything stays on this website — fill your profile, upload CV (max 2 MB), and submit.
+              No Google Form redirect.
             </p>
             <div className="mt-8">
               <SubmitCvForm />

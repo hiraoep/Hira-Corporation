@@ -7,6 +7,23 @@ compatibility_date = "2025-11-27"
 binding = "STORE"
 id = "7a3b19e243fd423288ac4a3cc34b853d"
 
+# CV file blobs (2 MB max). Prefer CV_R2 when R2 is enabled on the account.
+[[kv_namespaces]]
+binding = "CV_FILES"
+id = "456fbbc4d2be4bf48a62bf3208e3c894"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "hira-candidates"
+database_id = "c5217263-90c9-4924-95da-7385f3cd24b5"
+migrations_dir = "migrations"
+
+# When R2 is enabled in the Cloudflare dashboard, create bucket `hira-candidate-files`
+# and uncomment:
+# [[r2_buckets]]
+# binding = "CV_R2"
+# bucket_name = "hira-candidate-files"
+
 [vars]
 ADMIN_USERNAME = "hiraadmin"
 # Password hash only (PBKDF2) — plaintext password is never stored in git

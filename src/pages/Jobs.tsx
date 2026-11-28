@@ -144,16 +144,8 @@ export function Jobs() {
               </p>
               <div className="mt-6 flex flex-wrap justify-center gap-3">
                 <Link to="/submit-cv" className="btn-primary">
-                  Submit CV
+                  Submit CV on website
                 </Link>
-                <a
-                  href={company.applyFormUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="btn-navy"
-                >
-                  Open Google Form
-                </a>
               </div>
             </div>
           ) : (
@@ -197,14 +189,12 @@ export function Jobs() {
                       </div>
                     </div>
                     <div className="flex shrink-0 flex-col gap-2 sm:flex-row md:flex-col">
-                      <a
-                        href={company.applyFormUrl}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="btn-primary"
+                      <Link
+                        to={`/submit-cv?job=${encodeURIComponent(job.title)}&country=${encodeURIComponent(job.country)}&trade=${encodeURIComponent(job.trade || job.sector)}`}
+                        className="btn-primary text-center"
                       >
-                        Apply now
-                      </a>
+                        Apply on website
+                      </Link>
                       <a
                         href={jobWhatsAppLink(job)}
                         target="_blank"
@@ -229,11 +219,8 @@ export function Jobs() {
             </p>
             <div className="mt-5 flex flex-wrap gap-3">
               <Link to="/submit-cv" className="btn-primary">
-                Submit CV
+                Submit CV on website
               </Link>
-              <a href={company.applyFormUrl} target="_blank" rel="noreferrer" className="btn-navy">
-                Open Google Form
-              </a>
               <Link to="/contact" className="btn-navy">
                 Contact office
               </Link>

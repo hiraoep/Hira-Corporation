@@ -7,8 +7,15 @@ import {
   setSessionCookie,
   verifyLogin,
 } from './auth'
+import {
+  checkCvRateLimit,
+  createCandidate,
+  getCandidateFile,
+  listCandidates,
+  validateCvFile,
+} from './candidatesRepo'
 import { createJob, deleteJob, listJobs, updateJob } from './jobsRepo'
-import type { Env, JobInput } from './types'
+import type { CandidateInput, Env, JobInput } from './types'
 
 function json(data: unknown, init: ResponseInit = {}): Response {
   const headers = new Headers(init.headers)
@@ -95,8 +102,65 @@ export async function handleApi(request: Request, env: Env): Promise<Response> {
       return json({
         ok: true,
         store: Boolean(env.STORE),
+        db: Boolean(env.DB),
+        cvStorage: Boolean(env.CV_FILES || env.CV_R2),
         authConfigured,
       })
+    }
+
+    if (path === '/api/candidates' && method === 'POST') {
+      if (!sameOrigin(request)) return json({ error: 'Invalid origin' }, { status: 403 })
+      if (!env.DB) return json({ error: 'Candidate database is not configured yet.' }, { status: 503 })
+      if (!env.CV_FILES && !env.CV_R2) {
+        return json({ error: 'CV file storage is not configured yet.' }, { status: 503 })
+      }
+      const rate = await checkCvRateLimit(env, clientIp(request))
+      if (!rate.ok) {
+        return json({ error: 'Too many submissions from this network. Try again in an hour.' }, { status: 429 })
+      }
+
+      const form = await request.formData()
+      const file = form.get('cv')
+      const cvFile = file instanceof File ? file : null
+      const fileError = validateCvFile(cvFile)
+      if (fileError) return json({ error: fileError }, { status: 400 })
+
+      const fullName = String(form.get('fullName') || '').trim()
+      const phone = String(form.get('phone') || '').trim()
+      const city = String(form.get('city') || '').trim()
+      const trade = String(form.get('trade') || '').trim()
+      if (!fullName || fullName.length > 120) return json({ error: 'Full name is required.' }, { status: 400 })
+      if (!phone || phone.length > 40) return json({ error: 'Phone is required.' }, { status: 400 })
+      if (!city || city.length > 80) return json({ error: 'City is required.' }, { status: 400 })
+      if (!trade || trade.length > 120) return json({ error: 'Trade is required.' }, { status: 400 })
+
+      const input: CandidateInput = {
+        fullName,
+        fatherName: String(form.get('fatherName') || '').trim().slice(0, 120),
+        phone,
+        whatsapp: String(form.get('whatsapp') || '').trim().slice(0, 40),
+        email: String(form.get('email') || '').trim().slice(0, 120),
+        city,
+        trade,
+        experience: String(form.get('experience') || '').trim().slice(0, 80),
+        preferredCountry: String(form.get('preferredCountry') || '').trim().slice(0, 60),
+        passportStatus: String(form.get('passportStatus') || '').trim().slice(0, 80),
+        tradeTest: String(form.get('tradeTest') || '').trim().slice(0, 80),
+        education: String(form.get('education') || '').trim().slice(0, 200),
+        notes: String(form.get('notes') || '').trim().slice(0, 2000),
+        source: String(form.get('source') || 'submit-cv').trim().slice(0, 40),
+        jobTitle: String(form.get('jobTitle') || '').trim().slice(0, 120),
+      }
+
+      const candidate = await createCandidate(env, input, cvFile!)
+      return json(
+        {
+          ok: true,
+          id: candidate.id,
+          message: 'CV received. Our recruiters will review within 3 business days.',
+        },
+        { status: 201 },
+      )
     }
 
     if (path === '/api/jobs' && method === 'GET') {
@@ -115,6 +179,8 @@ export async function handleApi(request: Request, env: Env): Promise<Response> {
         user: session?.user ?? null,
         authConfigured,
         store: Boolean(env.STORE),
+        db: Boolean(env.DB),
+        cvStorage: Boolean(env.CV_FILES || env.CV_R2),
       })
     }
 
@@ -160,6 +226,27 @@ export async function handleApi(request: Request, env: Env): Promise<Response> {
       if (!session) return json({ error: 'Unauthorized' }, { status: 401 })
       const jobs = await listJobs(env)
       return json({ jobs })
+    }
+
+    if (path === '/api/admin/candidates' && method === 'GET') {
+      if (!session) return json({ error: 'Unauthorized' }, { status: 401 })
+      if (!env.DB) return json({ error: 'Candidate database missing' }, { status: 503 })
+      const candidates = await listCandidates(env)
+      return json({ candidates })
+    }
+
+    const candidateFileMatch = path.match(/^\/api\/admin\/candidates\/([^/]+)\/file$/)
+    if (candidateFileMatch && method === 'GET') {
+      if (!session) return json({ error: 'Unauthorized' }, { status: 401 })
+      const id = decodeURIComponent(candidateFileMatch[1]!)
+      const file = await getCandidateFile(env, id)
+      if (!file) return json({ error: 'File not found' }, { status: 404 })
+      const headers = new Headers({
+        'Content-Type': file.contentType || 'application/octet-stream',
+        'Content-Disposition': `attachment; filename="${file.candidate.fileName.replace(/"/g, '')}"`,
+        'Cache-Control': 'no-store',
+      })
+      return new Response(file.body, { status: 200, headers })
     }
 
     if (path === '/api/admin/jobs' && method === 'POST') {
@@ -229,6 +316,12 @@ export async function handleApi(request: Request, env: Env): Promise<Response> {
     const message = err instanceof Error ? err.message : 'Server error'
     if (message === 'STORE_KV_MISSING') {
       return json({ error: 'STORE KV binding missing' }, { status: 503 })
+    }
+    if (message === 'DB_MISSING') {
+      return json({ error: 'Candidate database missing' }, { status: 503 })
+    }
+    if (message === 'CV_STORAGE_MISSING') {
+      return json({ error: 'CV file storage missing' }, { status: 503 })
     }
     console.error('API error', message)
     return json({ error: 'Internal server error' }, { status: 500 })

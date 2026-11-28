@@ -27,6 +27,21 @@ Jobs published in Studio are stored in Cloudflare KV and appear on `/jobs` immed
 
 4. Redeploy / retry deployment after saving bindings.
 
+### Candidate CV databank (Option D)
+
+On-site `/submit-cv` uploads (max **2 MB**) into:
+
+| Binding | Resource | Purpose |
+| --- | --- | --- |
+| `DB` | D1 `hira-candidates` | Searchable candidate profiles |
+| `CV_FILES` | KV `hira-candidate-files` | CV file blobs (until R2 enabled) |
+
+These are already listed in `wrangler.toml`. After push, confirm Pages **Settings → Bindings** shows `DB` and `CV_FILES`, then redeploy.
+
+Staff view: `/studio` → **Candidates / CVs** tab → Download CV.
+
+Optional later: enable R2 in Cloudflare, create bucket `hira-candidate-files`, uncomment `CV_R2` in `wrangler.toml`.
+
 ### Security model
 
 - Password is **never** stored in the GitHub repo  

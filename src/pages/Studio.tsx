@@ -9,6 +9,22 @@ type SessionState = {
   user: string | null
   authConfigured: boolean
   store: boolean
+  db?: boolean
+  cvStorage?: boolean
+}
+
+type CandidateRow = {
+  id: string
+  fullName: string
+  phone: string
+  city: string
+  trade: string
+  preferredCountry: string
+  experience: string
+  jobTitle: string
+  fileName: string
+  fileSize: number
+  createdAt: string
 }
 
 type JobForm = {
@@ -52,6 +68,7 @@ async function api<T>(path: string, init?: RequestInit): Promise<{ ok: boolean; 
 export function Studio() {
   const [session, setSession] = useState<SessionState | null>(null)
   const [jobs, setJobs] = useState<Job[]>([])
+  const [candidates, setCandidates] = useState<CandidateRow[]>([])
   const [loading, setLoading] = useState(true)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
@@ -60,6 +77,7 @@ export function Studio() {
   const [password, setPassword] = useState('')
   const [form, setForm] = useState<JobForm>(emptyForm)
   const [editingId, setEditingId] = useState<string | null>(null)
+  const [tab, setTab] = useState<'jobs' | 'candidates'>('jobs')
 
   const refreshSession = useCallback(async () => {
     const { data } = await api<SessionState>('/api/admin/session')
@@ -72,14 +90,21 @@ export function Studio() {
     if (ok && data.jobs) setJobs(data.jobs)
   }, [])
 
+  const refreshCandidates = useCallback(async () => {
+    const { ok, data } = await api<{ candidates?: CandidateRow[]; error?: string }>('/api/admin/candidates')
+    if (ok && data.candidates) setCandidates(data.candidates)
+  }, [])
+
   useEffect(() => {
     void (async () => {
       setLoading(true)
       const s = await refreshSession()
-      if (s.authenticated) await refreshJobs()
+      if (s.authenticated) {
+        await Promise.all([refreshJobs(), refreshCandidates()])
+      }
       setLoading(false)
     })()
-  }, [refreshJobs, refreshSession])
+  }, [refreshCandidates, refreshJobs, refreshSession])
 
   async function onLogin(e: FormEvent) {
     e.preventDefault()
@@ -95,9 +120,9 @@ export function Studio() {
       return
     }
     setPassword('')
-    setNotice('Signed in. Jobs you publish go live on the website immediately.')
+    setNotice('Signed in. Jobs and candidate CVs are available in Studio.')
     await refreshSession()
-    await refreshJobs()
+    await Promise.all([refreshJobs(), refreshCandidates()])
   }
 
   async function onLogout() {
@@ -105,6 +130,7 @@ export function Studio() {
     await api('/api/admin/logout', { method: 'POST', body: '{}' })
     setBusy(false)
     setJobs([])
+    setCandidates([])
     setEditingId(null)
     setForm(emptyForm)
     setNotice('')
@@ -282,7 +308,78 @@ export function Studio() {
         </div>
       </header>
 
-      <main className="container-site grid gap-8 py-10 lg:grid-cols-[1.1fr_0.9fr]">
+      <main className="container-site py-10">
+        <div className="mb-6 flex flex-wrap gap-2">
+          <button
+            type="button"
+            onClick={() => setTab('jobs')}
+            className={`rounded-full px-4 py-2 text-[13px] font-semibold ${
+              tab === 'jobs' ? 'bg-navy text-white' : 'border border-gray-200 bg-white text-navy'
+            }`}
+          >
+            Jobs ({jobs.length})
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              setTab('candidates')
+              void refreshCandidates()
+            }}
+            className={`rounded-full px-4 py-2 text-[13px] font-semibold ${
+              tab === 'candidates' ? 'bg-navy text-white' : 'border border-gray-200 bg-white text-navy'
+            }`}
+          >
+            Candidates / CVs ({candidates.length})
+          </button>
+        </div>
+
+        {tab === 'candidates' ? (
+          <section className="rounded-[var(--radius-lg)] bg-white p-6 shadow-[var(--shadow-card)] md:p-8">
+            <h2 className="font-heading text-[24px] font-bold text-navy">Candidate databank</h2>
+            <p className="mt-2 text-[14px] text-gray-600">
+              CVs submitted on the website (max 2 MB) with searchable profile details.
+              {!session.db || !session.cvStorage ? (
+                <span className="mt-2 block text-amber-700">
+                  Bindings needed: D1 `DB` + KV `CV_FILES` (already in wrangler.toml — redeploy if empty).
+                </span>
+              ) : null}
+            </p>
+            <div className="mt-6 space-y-3">
+              {candidates.length === 0 ? (
+                <p className="text-[14px] text-gray-600">No CVs yet. Candidates submit at /submit-cv.</p>
+              ) : (
+                candidates.map((c) => (
+                  <article key={c.id} className="rounded-[var(--radius-md)] border border-gray-100 p-4">
+                    <div className="flex flex-col gap-3 md:flex-row md:items-start md:justify-between">
+                      <div>
+                        <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-gray-400">
+                          {c.trade} · {c.preferredCountry || '—'} · {c.city}
+                        </p>
+                        <h3 className="mt-1 font-heading text-[18px] font-semibold text-navy">{c.fullName}</h3>
+                        <p className="mt-1 text-[13px] text-gray-600">
+                          {c.phone}
+                          {c.experience ? ` · ${c.experience}` : ''}
+                          {c.jobTitle ? ` · Applied: ${c.jobTitle}` : ''}
+                        </p>
+                        <p className="mt-1 text-[12px] text-gray-400">
+                          {c.fileName} · {(c.fileSize / 1024).toFixed(0)} KB ·{' '}
+                          {new Date(c.createdAt).toLocaleString()}
+                        </p>
+                      </div>
+                      <a
+                        href={`/api/admin/candidates/${encodeURIComponent(c.id)}/file`}
+                        className="btn-navy !min-w-0 shrink-0 !px-4 !py-2 text-[13px]"
+                      >
+                        Download CV
+                      </a>
+                    </div>
+                  </article>
+                ))
+              )}
+            </div>
+          </section>
+        ) : (
+      <div className="grid gap-8 lg:grid-cols-[1.1fr_0.9fr]">
         <section className="rounded-[var(--radius-lg)] bg-white p-6 shadow-[var(--shadow-card)] md:p-8">
           <h2 className="font-heading text-[24px] font-bold text-navy">
             {editingId ? 'Edit job' : 'Publish a new job'}
@@ -469,6 +566,8 @@ export function Studio() {
             )}
           </div>
         </section>
+      </div>
+        )}
       </main>
     </div>
   )

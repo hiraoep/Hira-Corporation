@@ -256,14 +256,12 @@ export function Home() {
                     {job.vacancies ? ` · ${job.vacancies} seats` : ''}
                   </p>
                 </div>
-                <a
-                  href={company.applyFormUrl}
-                  target="_blank"
-                  rel="noreferrer"
+                <Link
+                  to={`/submit-cv?job=${encodeURIComponent(job.title)}&country=${encodeURIComponent(job.country)}&trade=${encodeURIComponent(job.trade || job.sector)}`}
                   className="btn-primary !min-w-0 shrink-0 !px-4 !py-2.5 text-[13px]"
                 >
                   Apply
-                </a>
+                </Link>
               </article>
             ))}
           </div>

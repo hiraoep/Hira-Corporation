@@ -1,9 +1,12 @@
 import { useMemo, useState, type FormEvent } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import { company, countries, jobFields } from '../data/content'
 
 const experienceOptions = ['Fresher / 0–1 year', '1–3 years', '3–5 years', '5–10 years', '10+ years']
 const passportOptions = ['Valid passport ready', 'Passport in process', 'No passport yet']
 const tradeTestOptions = ['Trade tested', 'Willing to take trade test', 'Not applicable']
+
+const CV_MAX_BYTES = 2 * 1024 * 1024
 
 type Draft = {
   fullName: string
@@ -39,70 +42,123 @@ const empty: Draft = {
   consent: false,
 }
 
-/** Richer candidate CV intake than a basic upload page — WhatsApp + Google Form paths. */
+/** On-site CV intake → Cloudflare D1 + file storage (max 2 MB). */
 export function SubmitCvForm() {
-  const [draft, setDraft] = useState<Draft>(empty)
-  const [cvName, setCvName] = useState('')
+  const [params] = useSearchParams()
+  const jobTitle = params.get('job') || ''
+
+  const [draft, setDraft] = useState<Draft>(() => ({
+    ...empty,
+    preferredCountry: params.get('country') || empty.preferredCountry,
+    trade: params.get('trade') || empty.trade,
+  }))
+  const [cvFile, setCvFile] = useState<File | null>(null)
   const [error, setError] = useState('')
-  const [sent, setSent] = useState(false)
+  const [status, setStatus] = useState<'idle' | 'sending' | 'sent'>('idle')
+  const [refId, setRefId] = useState('')
 
-  const message = useMemo(() => {
-    return [
-      'Hira Corporation — Submit CV / Candidate profile',
-      `Name: ${draft.fullName || '—'}`,
-      `Father: ${draft.fatherName || '—'}`,
-      `Phone: ${draft.phone || '—'}`,
-      `WhatsApp: ${draft.whatsapp || draft.phone || '—'}`,
-      `Email: ${draft.email || '—'}`,
-      `City: ${draft.city || '—'}`,
-      `Trade: ${draft.trade || '—'}`,
-      `Experience: ${draft.experience || '—'}`,
-      `Preferred country: ${draft.preferredCountry || '—'}`,
-      `Passport: ${draft.passport || '—'}`,
-      `Trade test: ${draft.tradeTest || '—'}`,
-      `Education: ${draft.education || '—'}`,
-      draft.notes ? `Notes: ${draft.notes}` : '',
-      cvName ? `CV file on phone: ${cvName} (please attach in WhatsApp)` : 'CV: will upload via Google Form / attach on WhatsApp',
-      `Source: hiraoep.com/submit-cv · OEP #${company.licenceShort}`,
-    ]
-      .filter(Boolean)
-      .join('\n')
-  }, [cvName, draft])
+  const fileHint = useMemo(() => {
+    if (!cvFile) return 'Required · PDF / Word / JPG / PNG · max 2 MB'
+    const mb = (cvFile.size / (1024 * 1024)).toFixed(2)
+    return `${cvFile.name} · ${mb} MB`
+  }, [cvFile])
 
-  const whatsappHref = `${company.whatsappLink}?text=${encodeURIComponent(message)}`
+  async function onSubmit(e: FormEvent) {
+    e.preventDefault()
+    setError('')
 
-  function validate(): boolean {
     if (!draft.fullName.trim() || !draft.phone.trim() || !draft.trade.trim() || !draft.city.trim()) {
       setError('Please fill name, phone, city, and trade.')
-      return false
+      return
     }
     if (!draft.consent) {
       setError('Please confirm consent to be contacted by Hira Corporation.')
-      return false
+      return
     }
-    setError('')
-    return true
-  }
+    if (!cvFile) {
+      setError('Please attach your CV (max 2 MB).')
+      return
+    }
+    if (cvFile.size > CV_MAX_BYTES) {
+      setError('CV must be 2 MB or smaller. Compress the file and try again.')
+      return
+    }
 
-  function onWhatsApp(e: FormEvent) {
-    e.preventDefault()
-    if (!validate()) return
-    setSent(true)
-    window.open(whatsappHref, '_blank', 'noopener,noreferrer')
-  }
+    setStatus('sending')
+    const body = new FormData()
+    body.set('fullName', draft.fullName.trim())
+    body.set('fatherName', draft.fatherName.trim())
+    body.set('phone', draft.phone.trim())
+    body.set('whatsapp', draft.whatsapp.trim())
+    body.set('email', draft.email.trim())
+    body.set('city', draft.city.trim())
+    body.set('trade', draft.trade.trim())
+    body.set('experience', draft.experience)
+    body.set('preferredCountry', draft.preferredCountry)
+    body.set('passportStatus', draft.passport)
+    body.set('tradeTest', draft.tradeTest)
+    body.set('education', draft.education.trim())
+    body.set('notes', draft.notes.trim())
+    body.set('source', jobTitle ? 'job-apply' : 'submit-cv')
+    body.set('jobTitle', jobTitle)
+    body.set('cv', cvFile)
 
-  function onGoogleForm(e: FormEvent) {
-    e.preventDefault()
-    if (!validate()) return
-    setSent(true)
-    window.open(company.applyFormUrl, '_blank', 'noopener,noreferrer')
+    try {
+      const res = await fetch('/api/candidates', { method: 'POST', body, credentials: 'same-origin' })
+      const data = (await res.json().catch(() => ({}))) as { error?: string; id?: string; message?: string }
+      if (!res.ok) {
+        setStatus('idle')
+        setError(data.error || 'Could not submit. Please try again or WhatsApp the office.')
+        return
+      }
+      setRefId(data.id || '')
+      setStatus('sent')
+      setDraft(empty)
+      setCvFile(null)
+    } catch {
+      setStatus('idle')
+      setError(`Network error. WhatsApp ${company.whatsappDisplay} or try again.`)
+    }
   }
 
   const field =
     'w-full rounded-[var(--radius-sm)] border border-gray-200 bg-white px-4 py-3 text-[14px] outline-none transition focus:border-gold'
 
+  if (status === 'sent') {
+    return (
+      <div className="rounded-[16px] border border-green-100 bg-green-50 p-6">
+        <p className="font-heading text-[22px] font-bold text-navy">CV submitted successfully</p>
+        <p className="mt-2 text-[14px] text-gray-600">
+          Your profile is saved in Hira Corporation’s candidate desk. Recruiters review within 3
+          business days.
+        </p>
+        {refId && (
+          <p className="mt-3 text-[13px] font-medium text-navy">
+            Reference: <span className="font-mono">{refId.slice(0, 8)}</span>
+          </p>
+        )}
+        <button
+          type="button"
+          className="btn-primary mt-6"
+          onClick={() => {
+            setStatus('idle')
+            setRefId('')
+          }}
+        >
+          Submit another CV
+        </button>
+      </div>
+    )
+  }
+
   return (
-    <form className="space-y-5" noValidate onSubmit={onWhatsApp}>
+    <form className="space-y-5" noValidate onSubmit={onSubmit}>
+      {jobTitle && (
+        <div className="rounded-[12px] border border-gold/30 bg-gold-light/40 px-4 py-3 text-[13px] text-navy">
+          Applying for: <strong>{jobTitle}</strong>
+        </div>
+      )}
+
       <div>
         <p className="text-[12px] font-semibold uppercase tracking-[0.14em] text-blue">1 · Personal details</p>
         <div className="mt-3 grid gap-4 md:grid-cols-2">
@@ -146,7 +202,6 @@ export function SubmitCvForm() {
               className={field}
               value={draft.whatsapp}
               onChange={(e) => setDraft((d) => ({ ...d, whatsapp: e.target.value }))}
-              placeholder="Same as mobile if blank"
             />
           </label>
           <label className="block">
@@ -265,44 +320,36 @@ export function SubmitCvForm() {
               className={field}
               value={draft.education}
               onChange={(e) => setDraft((d) => ({ ...d, education: e.target.value }))}
-              placeholder="Matric, diploma, trade certificate…"
             />
           </label>
         </div>
       </div>
 
       <div>
-        <p className="text-[12px] font-semibold uppercase tracking-[0.14em] text-blue">3 · CV & notes</p>
+        <p className="text-[12px] font-semibold uppercase tracking-[0.14em] text-blue">3 · Upload CV</p>
         <div className="mt-3 space-y-4">
           <label className="block">
             <span className="mb-2 block text-[12px] font-semibold uppercase tracking-[0.12em] text-gray-600">
-              Select CV file (PDF / Word / image)
+              CV file * (max 2 MB)
             </span>
             <input
               type="file"
+              required
               accept=".pdf,.doc,.docx,.jpg,.jpeg,.png,.webp,application/pdf"
               className={`${field} file:mr-3 file:rounded-full file:border-0 file:bg-navy file:px-3 file:py-1.5 file:text-[12px] file:font-semibold file:text-white`}
               onChange={(e) => {
-                const file = e.target.files?.[0]
-                if (!file) {
-                  setCvName('')
-                  return
-                }
-                if (file.size > 20 * 1024 * 1024) {
-                  setError('CV must be under 20 MB.')
+                const file = e.target.files?.[0] || null
+                if (file && file.size > CV_MAX_BYTES) {
+                  setError('CV must be 2 MB or smaller.')
                   e.target.value = ''
-                  setCvName('')
+                  setCvFile(null)
                   return
                 }
                 setError('')
-                setCvName(file.name)
+                setCvFile(file)
               }}
             />
-            <p className="mt-2 text-[12px] text-gray-500">
-              {cvName
-                ? `Selected: ${cvName}. Attach this file in WhatsApp after the message opens, or upload it in the Google Form.`
-                : 'Max 20 MB. WhatsApp path: attach the file after chat opens. Google Form path: upload inside the form.'}
-            </p>
+            <p className="mt-2 text-[12px] text-gray-500">{fileHint}</p>
           </label>
           <label className="block">
             <span className="mb-2 block text-[12px] font-semibold uppercase tracking-[0.12em] text-gray-600">
@@ -313,7 +360,7 @@ export function SubmitCvForm() {
               className={field}
               value={draft.notes}
               onChange={(e) => setDraft((d) => ({ ...d, notes: e.target.value }))}
-              placeholder="Gulf experience, visa history, when you can travel…"
+              placeholder="Gulf experience, when you can travel…"
             />
           </label>
         </div>
@@ -328,26 +375,16 @@ export function SubmitCvForm() {
         />
         <span>
           I consent to Hira Corporation (Govt. Licensed OEP #{company.licenceShort}, since{' '}
-          {company.foundedYear}) contacting me about overseas recruitment opportunities. I understand
-          there are no sub-agents — only official Hira channels.
+          {company.foundedYear}) storing my CV and contacting me about overseas jobs. Official
+          channels only — no sub-agents.
         </span>
       </label>
 
       {error && <p className="text-sm text-red-600">{error}</p>}
-      {sent && !error && (
-        <p className="text-sm text-success">
-          Profile ready. Finish by sending on WhatsApp (attach CV) or completing the Google Form upload.
-        </p>
-      )}
 
-      <div className="flex flex-wrap gap-3">
-        <button type="submit" className="btn-primary inline-flex bg-[#25D366] hover:brightness-95">
-          Send profile on WhatsApp
-        </button>
-        <button type="button" onClick={onGoogleForm} className="btn-navy">
-          Continue on Google Form (upload CV)
-        </button>
-      </div>
+      <button type="submit" className="btn-primary" disabled={status === 'sending'}>
+        {status === 'sending' ? 'Uploading…' : 'Submit CV on this website'}
+      </button>
     </form>
   )
 }
