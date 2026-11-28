@@ -140,16 +140,21 @@ export function Jobs() {
             <div className="rounded-[var(--radius-lg)] bg-white p-10 text-center shadow-[var(--shadow-card)]">
               <h2 className="font-heading text-[24px] font-semibold text-navy">No jobs match your filters</h2>
               <p className="mt-3 text-[14px] text-gray-600">
-                Clear filters or submit your CV via the apply form for future openings.
+                Clear filters or submit your CV to our candidate desk for future openings.
               </p>
-              <a
-                href={company.applyFormUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="btn-primary mt-6 inline-flex"
-              >
-                Open application form
-              </a>
+              <div className="mt-6 flex flex-wrap justify-center gap-3">
+                <Link to="/submit-cv" className="btn-primary">
+                  Submit CV
+                </Link>
+                <a
+                  href={company.applyFormUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="btn-navy"
+                >
+                  Open Google Form
+                </a>
+              </div>
             </div>
           ) : (
             <div className="grid gap-4">
@@ -223,7 +228,10 @@ export function Jobs() {
               certificates, and trade test records ready.
             </p>
             <div className="mt-5 flex flex-wrap gap-3">
-              <a href={company.applyFormUrl} target="_blank" rel="noreferrer" className="btn-primary">
+              <Link to="/submit-cv" className="btn-primary">
+                Submit CV
+              </Link>
+              <a href={company.applyFormUrl} target="_blank" rel="noreferrer" className="btn-navy">
                 Open Google Form
               </a>
               <Link to="/contact" className="btn-navy">

@@ -37,6 +37,12 @@ export const pageSeo: Record<string, PageSeo> = {
     description:
       'Browse current Gulf job openings from Hira Corporation, a licensed Overseas Employment Promoter. Apply online for verified overseas roles.',
   },
+  '/submit-cv': {
+    path: '/submit-cv',
+    title: 'Submit Your CV | Hira Corporation OEP #1061/RWP',
+    description:
+      'Submit your CV and candidate profile to Hira Corporation for Gulf jobs. Trade, experience, passport and trade-test readiness — licensed OEP since 1990.',
+  },
   '/training': {
     path: '/training',
     title: 'Technical Trade Test Centers Across Pakistan | Hira Corporation',

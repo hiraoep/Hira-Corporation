@@ -37,6 +37,7 @@ export const company = {
 export const navLinks = [
   { to: '/hiring', label: 'Hiring' },
   { to: '/jobs', label: 'Gulf Jobs' },
+  { to: '/submit-cv', label: 'Submit CV' },
   { to: '/training', label: 'Training Centers' },
   { to: '/services', label: 'Services' },
   { to: '/leadership', label: 'Leadership' },
