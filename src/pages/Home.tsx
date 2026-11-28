@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { SectionHeading } from '../components/SectionHeading'
+import { TeamSection, VisionSection } from '../components/LeadershipBlocks'
 import {
   advantages,
   company,
@@ -216,6 +217,9 @@ export function Home() {
           </div>
         </div>
       </section>
+
+      <VisionSection tone="dark" />
+      <TeamSection />
 
       <section className="py-16 md:py-24">
         <div className="container-site">

@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
+import { MessageSection, TeamSection, VisionSection } from '../components/LeadershipBlocks'
 import { SectionHeading } from '../components/SectionHeading'
-import { company, trustBadges } from '../data/content'
+import { company, leadership, trustBadges } from '../data/content'
 
 export function About() {
   return (
@@ -72,6 +73,15 @@ export function About() {
         </div>
       </section>
 
+      <VisionSection tone="dark" />
+      <div className="bg-white">
+        <MessageSection person={leadership.owner} />
+      </div>
+      <div className="border-y border-gray-100 bg-gray-50">
+        <MessageSection person={leadership.ceo} reverse />
+      </div>
+      <TeamSection />
+
       <section className="bg-navy py-16 text-white md:py-20">
         <div className="container-site flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
           <div className="max-w-xl">
@@ -84,6 +94,9 @@ export function About() {
             </Link>
             <Link to="/jobs" className="btn-outline">
               Gulf Jobs
+            </Link>
+            <Link to="/leadership" className="btn-outline">
+              Leadership
             </Link>
           </div>
         </div>

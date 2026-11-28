@@ -33,6 +33,7 @@ export const navLinks = [
   { to: '/jobs', label: 'Gulf Jobs' },
   { to: '/training', label: 'Training Centers' },
   { to: '/services', label: 'Services' },
+  { to: '/leadership', label: 'Leadership' },
   { to: '/about', label: 'About' },
   { to: '/contact', label: 'Contact' },
 ]
@@ -261,3 +262,61 @@ export const countries = [
   { name: 'Kuwait', code: 'kw' },
   { name: 'Malaysia', code: 'my' },
 ]
+
+export const vision = {
+  eyebrow: 'Our vision',
+  title: 'A new shape of manpower and staffing',
+  lead:
+    'We believe overseas employment should be dignified, verified, and fast — for Gulf employers who need reliable teams, and for Pakistani workers who deserve a clear path abroad.',
+  points: [
+    {
+      title: 'People first, always',
+      body: 'Every placement protects the worker’s dignity and the employer’s trust — with transparent process and licensed compliance.',
+    },
+    {
+      title: 'Skill before speed',
+      body: 'Trade testing across 50+ centers turns CVs into proven capability, so projects receive job-ready manpower.',
+    },
+    {
+      title: 'Gulf-ready delivery',
+      body: 'From sourcing to visa, medical, and Protector clearance — one accountable partner from Pakistan to the Gulf.',
+    },
+  ],
+}
+
+export const leadership = {
+  owner: {
+    name: 'Muhammad Asghar',
+    role: 'Owner & OEP Licence Holder',
+    image: '/images/team/owner-muhammad-asghar.jpg',
+    messageTitle: 'Owner’s message',
+    quote:
+      'Hira Corporation was built on a simple promise: honest overseas employment under a valid Government of Pakistan OEP licence. We treat every worker as a responsibility and every employer as a long-term partner.',
+    body:
+      'As proprietor of OEP licence #1061/RWP, my duty is compliance, fairness, and trust. We will keep strengthening our trade-test network and our Gulf relationships so Pakistani talent reaches the right workplaces with pride.',
+  },
+  ceo: {
+    name: 'Sajid Ullah',
+    role: 'CEO & Manager',
+    image: '/images/team/ceo-sajid-ullah.jpg',
+    messageTitle: 'CEO’s message',
+    quote:
+      'The future of manpower is not paperwork alone — it is speed with verification, clarity for candidates, and dependable delivery for employers.',
+    body:
+      'Our team is reshaping staffing with digital job access, rigorous screening, and end-to-end deployment support. Whether you are hiring for a Gulf project or preparing for your next overseas role, Hira Corporation is built to move with you — professionally, legally, and fast.',
+  },
+  team: [
+    {
+      name: 'Muhammad Asghar',
+      role: 'Owner · OEP #1061/RWP',
+      focus: 'Licence stewardship, compliance & employer trust',
+      image: '/images/team/owner-muhammad-asghar.jpg',
+    },
+    {
+      name: 'Sajid Ullah',
+      role: 'CEO & Manager',
+      focus: 'Operations, Gulf hiring & candidate experience',
+      image: '/images/team/ceo-sajid-ullah.jpg',
+    },
+  ],
+}

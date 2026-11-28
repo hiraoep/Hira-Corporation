@@ -5,6 +5,7 @@ import { Contact } from './pages/Contact'
 import { Hiring } from './pages/Hiring'
 import { Home } from './pages/Home'
 import { Jobs } from './pages/Jobs'
+import { Leadership } from './pages/Leadership'
 import { NotFound } from './pages/NotFound'
 import { Services } from './pages/Services'
 import { Studio } from './pages/Studio'
@@ -21,6 +22,7 @@ export default function App() {
           <Route path="jobs" element={<Jobs />} />
           <Route path="training" element={<Training />} />
           <Route path="services" element={<Services />} />
+          <Route path="leadership" element={<Leadership />} />
           <Route path="about" element={<About />} />
           <Route path="contact" element={<Contact />} />
           <Route path="admin" element={<Navigate to="/studio" replace />} />
