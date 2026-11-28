@@ -5,6 +5,7 @@ const jumpLinks = [
   { href: '#vision', label: 'Vision' },
   { href: '#owner', label: 'Owner' },
   { href: '#ceo', label: 'CEO' },
+  { href: '#technical', label: 'Technical' },
   { href: '#team', label: 'Team' },
 ]
 
@@ -52,7 +53,13 @@ export function Leadership() {
           {leadership.team.map((member) => (
             <a
               key={member.name}
-              href={member.name === leadership.owner.name ? '#owner' : member.name === leadership.ceo.name ? '#ceo' : '#team'}
+              href={
+                member.name === leadership.owner.name
+                  ? '#owner'
+                  : member.name === leadership.ceo.name
+                    ? '#ceo'
+                    : '#technical'
+              }
               className="group flex items-center gap-4 px-1 py-7 transition hover:bg-gray-50 md:px-6"
             >
               <img
@@ -117,8 +124,15 @@ export function Leadership() {
         badge="Operations & growth"
       />
 
-      {/* Technical leadership spotlight */}
-      <section id="team" className="scroll-mt-28 bg-white py-20 md:py-28">
+      {/* Technical leadership message — same prominence */}
+      <MessagePanel
+        id="technical"
+        person={leadership.technical}
+        badge="Trade testing · 50+ centers"
+      />
+
+      {/* Full team directory */}
+      <section id="team" className="scroll-mt-28 bg-gray-50 py-20 md:py-28">
         <div className="container-site">
           <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
             <div>
@@ -195,7 +209,7 @@ function MessagePanel({
   badge,
 }: {
   id: string
-  person: typeof leadership.owner | typeof leadership.ceo
+  person: typeof leadership.owner | typeof leadership.ceo | typeof leadership.technical
   reverse?: boolean
   tone?: 'plain' | 'muted'
   badge: string

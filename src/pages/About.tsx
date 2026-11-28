@@ -80,6 +80,9 @@ export function About() {
       <div className="border-y border-gray-100 bg-gray-50">
         <MessageSection person={leadership.ceo} reverse />
       </div>
+      <div className="bg-white">
+        <MessageSection person={leadership.technical} />
+      </div>
       <TeamSection />
 
       <section className="bg-navy py-16 text-white md:py-20">

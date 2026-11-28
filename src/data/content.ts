@@ -305,6 +305,16 @@ export const leadership = {
     body:
       'Our team is reshaping staffing with digital job access, rigorous screening, and end-to-end deployment support. Whether you are hiring for a Gulf project or preparing for your next overseas role, Hira Corporation is built to move with you — professionally, legally, and fast.',
   },
+  technical: {
+    name: 'Shahzad Hussain',
+    role: 'Head of Technical Manpower & Trade Testing',
+    image: '/images/team/shahzad-hussain.jpg',
+    messageTitle: 'Technical leadership message',
+    quote:
+      'Gulf employers do not just need manpower — they need verified skills. Our trade-test network is how we turn promises into proven workers.',
+    body:
+      'I coordinate technical assessments across our partner trade test centers nationwide, so electricians, welders, HVAC technicians, operators, and other skilled trades are checked before deployment. Clear standards, faster matching, and stronger confidence for every Gulf placement.',
+  },
   team: [
     {
       name: 'Muhammad Asghar',

@@ -44,7 +44,7 @@ export function MessageSection({
   person,
   reverse = false,
 }: {
-  person: typeof leadership.owner | typeof leadership.ceo
+  person: typeof leadership.owner | typeof leadership.ceo | typeof leadership.technical
   reverse?: boolean
 }) {
   return (
