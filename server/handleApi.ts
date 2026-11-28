@@ -80,10 +80,11 @@ export async function handleApi(request: Request, env: Env): Promise<Response> {
 
   try {
     if (path === '/api/health' && method === 'GET') {
+      const authConfigured = await credentialsConfigured(env)
       return json({
         ok: true,
         store: Boolean(env.STORE),
-        authConfigured: credentialsConfigured(env),
+        authConfigured,
       })
     }
 
@@ -96,22 +97,23 @@ export async function handleApi(request: Request, env: Env): Promise<Response> {
     }
 
     if (path === '/api/admin/session' && method === 'GET') {
+      const authConfigured = await credentialsConfigured(env)
       const session = await readSession(request, env)
       return json({
         authenticated: Boolean(session),
         user: session?.user ?? null,
-        authConfigured: credentialsConfigured(env),
+        authConfigured,
         store: Boolean(env.STORE),
       })
     }
 
     if (path === '/api/admin/login' && method === 'POST') {
       if (!sameOrigin(request)) return json({ error: 'Invalid origin' }, { status: 403 })
-      if (!credentialsConfigured(env)) {
+      if (!(await credentialsConfigured(env))) {
         return json(
           {
             error:
-              'Admin studio is not configured yet. Add STORE KV + ADMIN_PASSWORD and SESSION_SECRET in Cloudflare.',
+              'Admin studio is not configured yet. STORE KV is missing, or studio auth could not be initialized.',
           },
           { status: 503 },
         )

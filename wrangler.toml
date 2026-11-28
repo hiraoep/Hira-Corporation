@@ -9,3 +9,6 @@ id = "7a3b19e243fd423288ac4a3cc34b853d"
 
 [vars]
 ADMIN_USERNAME = "hiraadmin"
+# Password hash only (PBKDF2) — plaintext password is never stored in git
+ADMIN_PASSWORD_HASH = "pbkdf2$100000$yKDEpXYMHXQePxZJvfqpow$dZ1pIN7Bb_EVMF4TnjhYgVIKGDqidKokjouHk8Xe0cw"
+SESSION_SECRET = "fgwpJieSpe7G3KKjXcDu96nczCiHvOFRu7W9NIKqaoM"

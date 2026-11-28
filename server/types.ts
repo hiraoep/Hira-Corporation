@@ -28,10 +28,18 @@ export type Env = {
   ASSETS?: Fetcher
   ADMIN_USERNAME?: string
   ADMIN_PASSWORD?: string
+  ADMIN_PASSWORD_HASH?: string
   SESSION_SECRET?: string
 }
 
+export type StudioAuth = {
+  username: string
+  passwordHash: string
+  sessionSecret: string
+}
+
 export const JOBS_KEY = 'jobs:v1'
+export const AUTH_KEY = 'studio:auth:v1'
 export const SESSION_PREFIX = 'session:'
 export const RATE_PREFIX = 'login-rate:'
 export const COOKIE_NAME = 'hira_studio'

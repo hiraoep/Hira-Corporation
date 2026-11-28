@@ -196,10 +196,15 @@ export function Studio() {
               Publish Gulf jobs that appear instantly on the public website.
             </p>
 
-            {!session?.authConfigured && (
+            {!session?.store && (
               <div className="mt-5 rounded-[var(--radius-md)] border border-gold/30 bg-gold/10 p-4 text-[13px] text-gold-light">
-                Studio API secrets are not configured on this host yet. After Cloudflare STORE KV +
-                ADMIN_PASSWORD + SESSION_SECRET are set, refresh and sign in.
+                STORE KV is not bound yet. Bind variable <strong>STORE</strong> to namespace{' '}
+                <strong>hira-jobs-store</strong> in Cloudflare Pages settings, then redeploy.
+              </div>
+            )}
+            {session?.store && !session?.authConfigured && (
+              <div className="mt-5 rounded-[var(--radius-md)] border border-gold/30 bg-gold/10 p-4 text-[13px] text-gold-light">
+                Initializing secure studio login… Refresh in a few seconds after the latest deploy.
               </div>
             )}
 
