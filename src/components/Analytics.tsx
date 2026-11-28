@@ -3,45 +3,36 @@ import { useLocation } from 'react-router-dom'
 
 declare global {
   interface Window {
-    dataLayer?: unknown[]
+    dataLayer?: Record<string, unknown>[]
     gtag?: (...args: unknown[]) => void
   }
 }
 
 const GA_ID = (import.meta.env.VITE_GA_MEASUREMENT_ID as string | undefined)?.trim()
 
-function ensureGtag(measurementId: string) {
-  if (window.gtag) return
-
-  window.dataLayer = window.dataLayer || []
-  window.gtag = function gtag(...args: unknown[]) {
-    window.dataLayer?.push(args)
-  }
-  window.gtag('js', new Date())
-  window.gtag('config', measurementId, { send_page_view: false })
-
-  const script = document.createElement('script')
-  script.async = true
-  script.src = `https://www.googletagmanager.com/gtag/js?id=${measurementId}`
-  document.head.appendChild(script)
-}
-
-/** Loads GA4 when VITE_GA_MEASUREMENT_ID is set (e.g. G-XXXXXXXX). */
+/**
+ * SPA route tracking for Google Tag Manager (GTM-K5DR63NT in index.html).
+ * Optional direct GA4 if VITE_GA_MEASUREMENT_ID is also set.
+ */
 export function Analytics() {
   const location = useLocation()
 
   useEffect(() => {
-    if (!GA_ID) return
-    ensureGtag(GA_ID)
-  }, [])
-
-  useEffect(() => {
-    if (!GA_ID || !window.gtag) return
-    window.gtag('event', 'page_view', {
+    window.dataLayer = window.dataLayer || []
+    window.dataLayer.push({
+      event: 'page_view',
       page_title: document.title,
       page_location: window.location.href,
       page_path: location.pathname + location.search,
     })
+
+    if (GA_ID && window.gtag) {
+      window.gtag('event', 'page_view', {
+        page_title: document.title,
+        page_location: window.location.href,
+        page_path: location.pathname + location.search,
+      })
+    }
   }, [location.pathname, location.search])
 
   return null

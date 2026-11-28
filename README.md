@@ -55,25 +55,16 @@ Shipped on https://hiraoep.com:
 - `sitemap.xml`, `robots.txt` (AI crawlers allowed; `/studio` blocked)  
 - `llms.txt` for AI citation of official facts  
 
-### Google Analytics & Search Console (you must connect — we cannot log into Google for you)
+### Google Tag Manager, Analytics & Search Console
 
-1. **Google Analytics 4**  
-   - Open [Google Analytics](https://analytics.google.com/) → Admin → Create property for `hiraoep.com`  
-   - Copy the Measurement ID (`G-XXXXXXXX`)  
+1. **Google Tag Manager** — already installed on the site as `GTM-K5DR63NT`  
+   - In GTM, publish a container that fires your GA4 / ads tags  
+   - SPA page views push a `page_view` event to `dataLayer` on every route change  
 
 2. **Google Search Console**  
-   - Open [Search Console](https://search.google.com/search-console) → Add property → URL prefix `https://hiraoep.com`  
-   - Choose **HTML tag** verification → copy the `content="..."` token  
+   - Verification file is live: `/googlef9ca1c190f2bc81d.html`  
    - After verify: Sitemaps → submit `https://hiraoep.com/sitemap.xml`  
 
-3. **Wire into this site (Cloudflare Pages)**  
-   - Pages project → Settings → Environment variables (Production):  
-     - `VITE_GA_MEASUREMENT_ID` = `G-XXXXXXXX`  
-     - `VITE_GSC_VERIFICATION` = your Search Console token  
-   - Trigger a new production deploy / rebuild  
-
-Or paste the Search Console meta tag into `index.html` where the comment shows, commit, and push.
-
-4. **Optional GEO boost**  
+3. **Optional GEO boost**  
    - Create / claim a Google Business Profile for the Rawalpindi office  
    - Keep Name / Address / Phone identical to the website and `llms.txt`
