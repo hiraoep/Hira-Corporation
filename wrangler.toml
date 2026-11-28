@@ -1,14 +1,7 @@
-# Hira Corporation — Cloudflare Workers (SPA + secure Job Studio API)
-name = "hiraoep"
-main = "worker/index.ts"
+# Cloudflare Pages project (hira-corporation.pages.dev → hiraoep.com)
+name = "hira-corporation"
+pages_build_output_dir = "dist"
 compatibility_date = "2025-11-27"
-workers_dev = true
-
-[assets]
-directory = "./dist"
-binding = "ASSETS"
-not_found_handling = "single-page-application"
-run_worker_first = ["/api/*"]
 
 [[kv_namespaces]]
 binding = "STORE"
@@ -16,9 +9,3 @@ id = "7a3b19e243fd423288ac4a3cc34b853d"
 
 [vars]
 ADMIN_USERNAME = "hiraadmin"
-
-[observability]
-enabled = true
-
-[observability.traces]
-enabled = true
