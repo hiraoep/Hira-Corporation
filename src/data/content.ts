@@ -296,9 +296,9 @@ export const leadership = {
       'As proprietor of OEP licence #1061/RWP, my duty is compliance, fairness, and trust. We will keep strengthening our trade-test network and our Gulf relationships so Pakistani talent reaches the right workplaces with pride.',
   },
   ceo: {
-    name: 'Sajid Ullah',
+    name: 'Salaar Khan',
     role: 'CEO & Manager',
-    image: '/images/team/ceo-sajid-ullah.jpg',
+    image: '/images/team/ceo-salaar-khan.jpg',
     messageTitle: 'CEO’s message',
     quote:
       'The future of manpower is not paperwork alone — it is speed with verification, clarity for candidates, and dependable delivery for employers.',
@@ -313,10 +313,10 @@ export const leadership = {
       image: '/images/team/owner-muhammad-asghar.jpg',
     },
     {
-      name: 'Sajid Ullah',
+      name: 'Salaar Khan',
       role: 'CEO & Manager',
       focus: 'Operations, Gulf hiring & candidate experience',
-      image: '/images/team/ceo-sajid-ullah.jpg',
+      image: '/images/team/ceo-salaar-khan.jpg',
     },
   ],
 }
