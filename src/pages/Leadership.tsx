@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { VerifiedName } from '../components/VerifiedName'
 import { company, leadership, vision } from '../data/content'
 
 const jumpLinks = [
@@ -161,12 +162,40 @@ export function Leadership() {
                   <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-gold-hover">
                     Role 0{index + 1}
                   </p>
-                  <h3 className="mt-2 font-heading text-[26px] font-bold text-navy">{member.name}</h3>
+                  <VerifiedName
+                    name={member.name}
+                    as="h3"
+                    className="mt-2 font-heading text-[26px] font-bold text-navy"
+                    badgeClassName="h-[0.7em] w-[0.7em]"
+                  />
                   <p className="mt-1 text-[14px] font-semibold text-blue">{member.role}</p>
+                  <a
+                    href={`tel:${member.phoneTel}`}
+                    className="mt-2 inline-block text-[14px] font-medium text-navy/70 hover:text-blue hover:underline"
+                  >
+                    {member.phone}
+                  </a>
                 </div>
-                <p className="text-[15px] leading-relaxed text-gray-600 md:border-l md:border-gray-200 md:pl-8">
-                  {member.focus}
-                </p>
+                <div className="md:border-l md:border-gray-200 md:pl-8">
+                  <p className="text-[15px] leading-relaxed text-gray-600">{member.focus}</p>
+                  <div className="mt-4 flex flex-wrap gap-2">
+                    <a
+                      href={`tel:${member.phoneTel}`}
+                      className="text-[13px] font-semibold text-blue hover:underline"
+                    >
+                      Call
+                    </a>
+                    <span className="text-gray-300">·</span>
+                    <a
+                      href={member.whatsappLink}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="text-[13px] font-semibold text-[#128C7E] hover:underline"
+                    >
+                      WhatsApp
+                    </a>
+                  </div>
+                </div>
               </article>
             ))}
           </div>
@@ -235,16 +264,24 @@ function MessagePanel({
             />
             <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-navy via-navy/70 to-transparent px-5 pb-5 pt-16">
               <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-gold">{badge}</p>
-              <p className="mt-1 font-heading text-[20px] font-bold text-white">{person.name}</p>
+              <VerifiedName
+                name={person.name}
+                as="p"
+                className="mt-1 font-heading text-[20px] font-bold text-white"
+                badgeClassName="h-[0.9em] w-[0.9em]"
+              />
             </figcaption>
           </figure>
         </div>
 
         <div>
           <p className="text-[12px] font-semibold uppercase tracking-[0.2em] text-blue">{person.messageTitle}</p>
-          <h2 className="mt-3 font-heading text-[34px] font-extrabold leading-tight text-navy md:text-[44px]">
-            {person.name}
-          </h2>
+          <VerifiedName
+            name={person.name}
+            as="h2"
+            className="mt-3 font-heading text-[34px] font-extrabold leading-tight text-navy md:text-[44px]"
+            badgeClassName="h-[0.55em] w-[0.55em] md:h-[0.5em] md:w-[0.5em]"
+          />
           <p className="mt-2 text-[15px] font-semibold text-navy/70">{person.role}</p>
 
           <blockquote className="relative mt-8">
@@ -258,6 +295,23 @@ function MessagePanel({
 
           <p className="mt-6 max-w-xl text-[15px] leading-relaxed text-gray-600 md:text-[16px]">{person.body}</p>
 
+          <div className="mt-8 flex flex-wrap items-center gap-3">
+            <a
+              href={`tel:${person.phoneTel}`}
+              className="inline-flex items-center gap-2 rounded-full border border-navy/15 bg-white px-4 py-2.5 text-[13px] font-semibold text-navy transition hover:border-gold hover:text-gold-hover"
+            >
+              Call {person.phone}
+            </a>
+            <a
+              href={person.whatsappLink}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-4 py-2.5 text-[13px] font-semibold text-white transition hover:brightness-95"
+            >
+              WhatsApp
+            </a>
+          </div>
+
           <div className="mt-8 flex items-center gap-4 border-t border-gray-200 pt-6">
             <img
               src={person.image}
@@ -265,8 +319,16 @@ function MessagePanel({
               className="h-11 w-11 rounded-full object-cover object-top ring-2 ring-gold/40"
             />
             <div>
-              <p className="font-heading text-[15px] font-bold text-navy">{person.name}</p>
+              <VerifiedName
+                name={person.name}
+                as="p"
+                className="font-heading text-[15px] font-bold text-navy"
+                badgeClassName="h-[0.95em] w-[0.95em]"
+              />
               <p className="text-[12px] uppercase tracking-[0.12em] text-gray-500">{person.role}</p>
+              <a href={`tel:${person.phoneTel}`} className="mt-0.5 block text-[13px] font-medium text-blue hover:underline">
+                {person.phone}
+              </a>
             </div>
           </div>
         </div>

@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { leadership, vision } from '../data/content'
 import { SectionHeading } from './SectionHeading'
+import { VerifiedName } from './VerifiedName'
 
 export function VisionSection({ tone = 'light' }: { tone?: 'light' | 'dark' }) {
   const dark = tone === 'dark'
@@ -64,14 +65,33 @@ export function MessageSection({
         </div>
         <div>
           <p className="text-[13px] font-semibold uppercase tracking-[0.18em] text-blue">{person.messageTitle}</p>
-          <h2 className="mt-3 font-heading text-[32px] font-bold leading-tight text-navy md:text-[40px]">
-            {person.name}
-          </h2>
+          <VerifiedName
+            name={person.name}
+            as="h2"
+            className="mt-3 font-heading text-[32px] font-bold leading-tight text-navy md:text-[40px]"
+            badgeClassName="h-[0.55em] w-[0.55em]"
+          />
           <p className="mt-2 text-[15px] font-medium text-gold-hover">{person.role}</p>
           <blockquote className="mt-6 border-l-4 border-gold pl-5 text-[18px] font-medium leading-relaxed text-navy md:text-[20px]">
             “{person.quote}”
           </blockquote>
           <p className="mt-5 text-[15px] leading-relaxed text-gray-600">{person.body}</p>
+          <div className="mt-6 flex flex-wrap items-center gap-3">
+            <a
+              href={`tel:${person.phoneTel}`}
+              className="inline-flex items-center gap-2 rounded-full border border-navy/15 bg-white px-4 py-2.5 text-[13px] font-semibold text-navy transition hover:border-gold hover:text-gold-hover"
+            >
+              Call {person.phone}
+            </a>
+            <a
+              href={person.whatsappLink}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-4 py-2.5 text-[13px] font-semibold text-white transition hover:brightness-95"
+            >
+              WhatsApp
+            </a>
+          </div>
         </div>
       </div>
     </section>
@@ -99,9 +119,20 @@ export function TeamSection({ showLink = true }: { showLink?: boolean }) {
                 />
               </div>
               <div className="p-6 md:p-7">
-                <h3 className="font-heading text-[24px] font-bold text-navy">{member.name}</h3>
+                <VerifiedName
+                  name={member.name}
+                  as="h3"
+                  className="font-heading text-[24px] font-bold text-navy"
+                  badgeClassName="h-[0.75em] w-[0.75em]"
+                />
                 <p className="mt-1 text-[14px] font-semibold text-blue">{member.role}</p>
                 <p className="mt-3 text-[14px] leading-relaxed text-gray-600">{member.focus}</p>
+                <a
+                  href={`tel:${member.phoneTel}`}
+                  className="mt-4 inline-block text-[14px] font-semibold text-navy hover:text-blue hover:underline"
+                >
+                  {member.phone}
+                </a>
               </div>
             </article>
           ))}
