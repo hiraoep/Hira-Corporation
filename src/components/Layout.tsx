@@ -21,9 +21,10 @@ export function Layout() {
       <div className="bg-navy text-white">
         <div className="container-site flex flex-wrap items-center justify-between gap-2 py-2 text-[12px] md:text-[13px]">
           <p>
-            Govt. Licensed OEP <span className="font-semibold text-gold">#{company.licenceShort}</span>
+            Govt. Licensed since 1990 · OEP{' '}
+            <span className="font-semibold text-gold">#{company.licenceShort}</span>
             <span className="mx-2 opacity-40">·</span>
-            Verify on BEOE · 50+ Trade Test Centers
+            Musaned · BEOE · 50+ Trade Test Centers
           </p>
           <div className="flex flex-wrap items-center gap-3">
             <a
@@ -124,7 +125,8 @@ export function Layout() {
             <Logo light />
             <p className="mt-4 max-w-sm text-[14px] leading-relaxed text-white/65">{company.description}</p>
             <p className="mt-5 inline-flex rounded-full border border-gold/40 px-3 py-1.5 text-[12px] font-semibold text-gold">
-              Licence #{company.licenceShort} · Valid until {company.licenceExpiry}
+              Since {company.foundedYear} · Licence #{company.licenceShort} · Musaned · Valid until{' '}
+              {company.licenceExpiry}
             </p>
             <div className="mt-5 flex flex-wrap gap-3">
               <a

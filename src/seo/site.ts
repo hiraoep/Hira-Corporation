@@ -4,9 +4,9 @@ export const siteUrl = 'https://hiraoep.com'
 
 export const defaultSeo = {
   siteName: 'Hira Corporation',
-  title: 'Hira Corporation | OEP #1061/RWP — Gulf Manpower & Trade Testing',
+  title: 'Hira Corporation | OEP Since 1990 · #1061/RWP — Musaned & Gulf Manpower',
   description:
-    'Hira Corporation is a Government of Pakistan licensed Overseas Employment Promoter (OEP #1061/RWP). Hire Pakistani workers for Gulf projects, browse overseas jobs, and access 50+ technical trade test centers.',
+    'Hira Corporation is a Government of Pakistan licensed Overseas Employment Promoter since 1990 (OEP #1061/RWP). Musaned registered. Hire Pakistani workers for Gulf projects, browse overseas jobs, and access 50+ technical trade test centers.',
   image: `${siteUrl}/images/og-cover.svg`,
   locale: 'en_PK',
   twitterCard: 'summary_large_image' as const,
@@ -57,9 +57,9 @@ export const pageSeo: Record<string, PageSeo> = {
   },
   '/about': {
     path: '/about',
-    title: 'About Hira Corporation — Licensed OEP #1061/RWP',
+    title: 'About Hira Corporation — OEP Since 1990 · Musaned · #1061/RWP',
     description:
-      'About Hira Corporation: Government of Pakistan licensed Overseas Employment Promoter #1061/RWP, proprietor Muhammad Asghar, Rawalpindi office, valid until 31 December 2028.',
+      'About Hira Corporation: Government of Pakistan licensed Overseas Employment Promoter since 1990 (OEP #1061/RWP), Musaned registered, proprietor Muhammad Asghar, Rawalpindi office, valid until 31 December 2028.',
   },
   '/contact': {
     path: '/contact',
@@ -93,13 +93,24 @@ export function buildOrganizationJsonLd() {
         description: defaultSeo.description,
         email: company.email,
         telephone: company.phoneTel,
-        foundingDate: '2020',
+        foundingDate: String(company.foundedYear),
         identifier: [
           {
             '@type': 'PropertyValue',
             name: 'BEOE OEP Licence',
             value: company.licenceNo,
           },
+          {
+            '@type': 'PropertyValue',
+            name: 'Musaned',
+            value: company.musanedLabel,
+          },
+        ],
+        knowsAbout: [
+          'Overseas employment promotion',
+          'Gulf manpower recruitment',
+          'Musaned domestic recruitment',
+          'Technical trade testing',
         ],
         address: {
           '@type': 'PostalAddress',

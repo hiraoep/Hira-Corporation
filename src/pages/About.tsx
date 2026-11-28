@@ -10,7 +10,7 @@ export function About() {
         <div className="container-site">
           <p className="text-[13px] font-semibold uppercase tracking-[0.18em] text-blue">About</p>
           <h1 className="mt-4 max-w-3xl font-heading text-[42px] font-bold leading-tight text-navy md:text-[56px]">
-            Licensed overseas employment promoter from Rawalpindi
+            Overseas employment promoter since 1990 — Rawalpindi
           </h1>
           <p className="mt-5 max-w-2xl text-[17px] leading-relaxed text-gray-600">{company.description}</p>
           <div className="mt-8 flex flex-wrap gap-2">
@@ -36,9 +36,11 @@ export function About() {
                 {[
                   ['Licence title', company.name],
                   ['Licence number', company.licenceNo],
+                  ['Operating since', String(company.foundedYear)],
                   ['Proprietor', company.proprietor],
                   ['Status', company.licenceStatus],
                   ['Expiry', company.licenceExpiry],
+                  ['Musaned', company.musaned ? 'Registered' : '—'],
                   ['Protectorate', company.peOffice],
                   ['Head office', company.address],
                   ['WhatsApp / Mobile', company.whatsappDisplay],

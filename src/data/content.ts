@@ -1,9 +1,11 @@
 export const company = {
   name: 'Hira Corporation',
   shortName: 'Hira',
-  tagline: 'Your trusted recruitment partner',
+  tagline: 'Your trusted recruitment partner since 1990',
   description:
-    'Hira Corporation is a Government of Pakistan licensed Overseas Employment Promoter (OEP). We deliver reliable, fast manpower for Gulf employers — backed by trade testing across Pakistan and end-to-end visa processing.',
+    'Hira Corporation is a Government of Pakistan licensed Overseas Employment Promoter (OEP #1061/RWP) operating since 1990. We deliver reliable Gulf manpower — backed by Musaned registration, trade testing across Pakistan, and end-to-end visa processing.',
+  foundedYear: 1990,
+  yearsExperienceLabel: '35+ Years',
   licenceNo: '1061 / RWP',
   licenceShort: '1061/RWP',
   licenceStatus: 'Valid',
@@ -11,6 +13,8 @@ export const company = {
   proprietor: 'Muhammad Asghar',
   peOffice: 'Rawalpindi',
   beoeUrl: 'https://beoe.gov.pk/list-of-oeps',
+  musaned: true,
+  musanedLabel: 'Musaned Registered',
   email: 'info@hiracorp.pk',
   phone: '051-5960641',
   phoneTel: '+92515960641',
@@ -66,43 +70,43 @@ export const landingPaths = [
 ]
 
 export const stats = [
+  { value: 'Since 1990', label: 'Overseas employment' },
   { value: '50+', label: 'Trade test centers' },
-  { value: 'Fast', label: 'Manpower deployment' },
   { value: 'OEP', label: `Licence #${company.licenceShort}` },
-  { value: 'Gulf', label: 'Focused placements' },
+  { value: 'Musaned', label: 'Saudi domestic platform' },
 ]
 
 export const trustBadges = [
-  `Govt. Licensed OEP #${company.licenceShort}`,
+  `Govt. Licensed Since 1990 · OEP #${company.licenceShort}`,
   'BEOE Registered',
+  'Musaned Registered',
   '50+ Trade Test Centers',
-  'Fast Manpower Provider',
 ]
 
 export const trustPillars = [
   {
     title: 'Verify us on BEOE',
-    body: `Licence #${company.licenceShort} is listed on the official Bureau of Emigration & Overseas Employment OEP register.`,
+    body: `Licence #${company.licenceShort} is listed on the official Bureau of Emigration & Overseas Employment OEP register — operating since 1990.`,
     href: company.beoeUrl,
     cta: 'Open BEOE list',
   },
   {
-    title: 'Valid until 2028',
-    body: `Our promoter licence status is Valid, with expiry ${company.licenceExpiry}, under proprietor ${company.proprietor}.`,
+    title: 'Since 1990 · Valid to 2028',
+    body: `Decades of overseas employment experience under proprietor ${company.proprietor}. Current licence status Valid until ${company.licenceExpiry}.`,
     href: '/about',
     cta: 'View licence details',
+  },
+  {
+    title: 'Musaned registered',
+    body: 'Registered on Saudi Arabia’s Musaned platform for compliant domestic worker recruitment for Gulf households.',
+    href: '/services',
+    cta: 'View domestic services',
   },
   {
     title: 'Trade-tested manpower',
     body: 'Candidates can be verified through our network of 50+ technical trade test centers across Pakistan before deployment.',
     href: '/training',
     cta: 'See training network',
-  },
-  {
-    title: 'Follow on LinkedIn',
-    body: 'Company updates, hiring calls, and official announcements from Hira Corporation.',
-    href: company.linkedinUrl,
-    cta: 'LinkedIn page',
   },
 ]
 
@@ -119,8 +123,8 @@ export const services = [
     id: 'domestic',
     title: 'Domestic Recruitment',
     summary:
-      'Household staff recruitment for Gulf families — drivers, cooks, housekeepers, and related roles through compliant channels.',
-    highlight: 'Household staffing',
+      'Musaned-registered domestic worker recruitment for Saudi and Gulf households — drivers, cooks, housekeepers, and related roles through compliant channels.',
+    highlight: 'Musaned registered',
     image: '/images/hiring.jpg',
   },
   {
@@ -176,16 +180,16 @@ export const processSteps = [
 
 export const advantages = [
   {
-    title: 'Government licensed',
-    body: `Official OEP licence #${company.licenceShort} from BEOE — valid through ${company.licenceExpiry}.`,
+    title: 'Licensed since 1990',
+    body: `Official OEP licence #${company.licenceShort} from BEOE — serving overseas employment since 1990, valid through ${company.licenceExpiry}.`,
+  },
+  {
+    title: 'Musaned registered',
+    body: 'Registered on Saudi Arabia’s Musaned platform for compliant domestic worker recruitment.',
   },
   {
     title: '50+ trade test centers',
     body: 'Nationwide technical testing network so employers receive verified, job-ready workers.',
-  },
-  {
-    title: 'Reliable & fast',
-    body: 'Streamlined sourcing-to-deployment workflow designed for quick, compliant manpower supply.',
   },
   {
     title: 'Gulf specialist',
@@ -294,9 +298,9 @@ export const leadership = {
     whatsappLink: 'https://wa.me/923345554091',
     messageTitle: 'Owner’s message',
     quote:
-      'Hira Corporation was built on a simple promise: honest overseas employment under a valid Government of Pakistan OEP licence. We treat every worker as a responsibility and every employer as a long-term partner.',
+      'Since 1990, Hira Corporation has stood on a simple promise: honest overseas employment under a valid Government of Pakistan OEP licence. We treat every worker as a responsibility and every employer as a long-term partner.',
     body:
-      'As proprietor of OEP licence #1061/RWP, my duty is compliance, fairness, and trust. We will keep strengthening our trade-test network and our Gulf relationships so Pakistani talent reaches the right workplaces with pride.',
+      'As proprietor of OEP licence #1061/RWP, my duty is compliance, fairness, and trust — including Musaned-compliant domestic recruitment and trade-tested industrial manpower. We will keep strengthening our Gulf relationships so Pakistani talent reaches the right workplaces with pride.',
   },
   ceo: {
     name: 'Salaar Khan',

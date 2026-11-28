@@ -41,8 +41,9 @@ export function Home() {
             </span>
           </h1>
           <p className="animate-rise delay-2 mt-5 max-w-2xl text-[15px] leading-relaxed text-white/80 md:text-[17px]">
-            Government-licensed (OEP #{company.licenceShort}), fast manpower supply, and 50+ technical
-            trade test centers across Pakistan — for employers and job seekers.
+            Government-licensed since 1990 (OEP #{company.licenceShort}), Musaned registered, fast
+            manpower supply, and 50+ technical trade test centers across Pakistan — for employers and
+            job seekers.
           </p>
 
           <div className="animate-rise delay-3 mt-8 flex flex-wrap gap-3">
@@ -113,7 +114,7 @@ export function Home() {
         <div className="container-site">
           <SectionHeading
             eyebrow="Trust & compliance"
-            title="Licensed, verifiable, and built for Gulf employers"
+            title="Licensed since 1990 — Musaned, BEOE, and Gulf-ready"
             description="Every placement is backed by official OEP licensing, trade testing, and transparent communication."
           />
           <div className="mt-10 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
@@ -149,7 +150,7 @@ export function Home() {
           <div>
             <SectionHeading
               eyebrow="Why Hira"
-              title="Reliable and fast overseas manpower from Pakistan"
+              title="Overseas manpower from Pakistan since 1990"
               description={company.description}
             />
             <div className="mt-8 flex flex-wrap gap-3">

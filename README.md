@@ -13,7 +13,9 @@ Government-licensed **Overseas Employment Promoter (OEP #1061/RWP)** website.
 | Licence | 1061 / RWP |
 | Title | Hira Corporation |
 | Proprietor | Muhammad Asghar |
+| Operating since | 1990 |
 | Status | Valid until 31 Dec 2028 |
+| Musaned | Registered |
 | Office | Office No. 10-A, 1st Floor, Al-Falah Askaria, Committee Chowk, Rawalpindi |
 | WhatsApp / Mobile | +92 349 0307920 |
 | Office phone | 051-5960641 |
