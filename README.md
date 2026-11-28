@@ -45,3 +45,35 @@ Configure Cloudflare secrets (never commit passwords):
 - KV binding name: `STORE`
 
 See `DEPLOY.md`.
+
+## SEO, GEO & AI citation (already in the site)
+
+Shipped on https://hiraoep.com:
+
+- Per-page titles, descriptions, Open Graph, canonical URLs  
+- Organization / LocalBusiness JSON-LD (licence, address, leadership phones)  
+- `sitemap.xml`, `robots.txt` (AI crawlers allowed; `/studio` blocked)  
+- `llms.txt` for AI citation of official facts  
+
+### Google Analytics & Search Console (you must connect — we cannot log into Google for you)
+
+1. **Google Analytics 4**  
+   - Open [Google Analytics](https://analytics.google.com/) → Admin → Create property for `hiraoep.com`  
+   - Copy the Measurement ID (`G-XXXXXXXX`)  
+
+2. **Google Search Console**  
+   - Open [Search Console](https://search.google.com/search-console) → Add property → URL prefix `https://hiraoep.com`  
+   - Choose **HTML tag** verification → copy the `content="..."` token  
+   - After verify: Sitemaps → submit `https://hiraoep.com/sitemap.xml`  
+
+3. **Wire into this site (Cloudflare Pages)**  
+   - Pages project → Settings → Environment variables (Production):  
+     - `VITE_GA_MEASUREMENT_ID` = `G-XXXXXXXX`  
+     - `VITE_GSC_VERIFICATION` = your Search Console token  
+   - Trigger a new production deploy / rebuild  
+
+Or paste the Search Console meta tag into `index.html` where the comment shows, commit, and push.
+
+4. **Optional GEO boost**  
+   - Create / claim a Google Business Profile for the Rawalpindi office  
+   - Keep Name / Address / Phone identical to the website and `llms.txt`

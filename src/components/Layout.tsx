@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 import { company, navLinks } from '../data/content'
+import { Analytics } from './Analytics'
 import { Logo } from './Logo'
+import { Seo } from './Seo'
 
 export function Layout() {
   const [open, setOpen] = useState(false)
@@ -14,6 +16,8 @@ export function Layout() {
 
   return (
     <div className="flex min-h-screen flex-col">
+      <Seo />
+      <Analytics />
       <div className="bg-navy text-white">
         <div className="container-site flex flex-wrap items-center justify-between gap-2 py-2 text-[12px] md:text-[13px]">
           <p>

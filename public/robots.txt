@@ -1,4 +1,34 @@
+# Hira Corporation — https://hiraoep.com
 User-agent: *
+Allow: /
+Disallow: /studio
+Disallow: /admin
+Disallow: /api/
+
+# AI / answer-engine crawlers — allow citation of official pages
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Bytespider
 Allow: /
 
 Sitemap: https://hiraoep.com/sitemap.xml
+# LLM citation file: https://hiraoep.com/llms.txt

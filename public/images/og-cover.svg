@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="Hira Corporation">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#03061f"/>
+      <stop offset="55%" stop-color="#050a30"/>
+      <stop offset="100%" stop-color="#1a2f5c"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <circle cx="980" cy="120" r="180" fill="#ffbb03" opacity="0.12"/>
+  <circle cx="160" cy="520" r="220" fill="#305a96" opacity="0.25"/>
+  <rect x="72" y="72" width="56" height="8" rx="4" fill="#ffbb03"/>
+  <text x="72" y="160" fill="#ffbb03" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="700" letter-spacing="4">OEP #1061/RWP</text>
+  <text x="72" y="260" fill="#ffffff" font-family="Arial, Helvetica, sans-serif" font-size="72" font-weight="800">Hira Corporation</text>
+  <text x="72" y="330" fill="#d7deed" font-family="Arial, Helvetica, sans-serif" font-size="32" font-weight="500">Gulf manpower · Trade testing · Licensed OEP</text>
+  <text x="72" y="520" fill="#9aa6c2" font-family="Arial, Helvetica, sans-serif" font-size="24">hiraoep.com · Rawalpindi, Pakistan</text>
+</svg>
