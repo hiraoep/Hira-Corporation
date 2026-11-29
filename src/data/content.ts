@@ -268,14 +268,67 @@ export const tradeCenters = {
   ],
 }
 
+/** Destinations with Pakistani overseas employment / BEOE placement history. */
 export const countries = [
+  // Gulf (highest volume)
   { name: 'Saudi Arabia', code: 'sa' },
   { name: 'UAE', code: 'ae' },
   { name: 'Qatar', code: 'qa' },
   { name: 'Oman', code: 'om' },
   { name: 'Bahrain', code: 'bh' },
   { name: 'Kuwait', code: 'kw' },
+  // Asia & Caucasus
+  { name: 'Azerbaijan', code: 'az' },
   { name: 'Malaysia', code: 'my' },
+  { name: 'South Korea', code: 'kr' },
+  { name: 'Japan', code: 'jp' },
+  { name: 'China', code: 'cn' },
+  { name: 'Singapore', code: 'sg' },
+  { name: 'Brunei', code: 'bn' },
+  { name: 'Hong Kong', code: 'hk' },
+  { name: 'Thailand', code: 'th' },
+  { name: 'Uzbekistan', code: 'uz' },
+  { name: 'Kazakhstan', code: 'kz' },
+  { name: 'Georgia', code: 'ge' },
+  // Middle East & nearby
+  { name: 'Türkiye', code: 'tr' },
+  { name: 'Iraq', code: 'iq' },
+  { name: 'Jordan', code: 'jo' },
+  { name: 'Lebanon', code: 'lb' },
+  { name: 'Iran', code: 'ir' },
+  { name: 'Libya', code: 'ly' },
+  { name: 'Egypt', code: 'eg' },
+  { name: 'Algeria', code: 'dz' },
+  { name: 'Morocco', code: 'ma' },
+  { name: 'Tunisia', code: 'tn' },
+  // Europe
+  { name: 'Romania', code: 'ro' },
+  { name: 'Poland', code: 'pl' },
+  { name: 'Portugal', code: 'pt' },
+  { name: 'Cyprus', code: 'cy' },
+  { name: 'Italy', code: 'it' },
+  { name: 'Germany', code: 'de' },
+  { name: 'Greece', code: 'gr' },
+  { name: 'Spain', code: 'es' },
+  { name: 'United Kingdom', code: 'gb' },
+  { name: 'Croatia', code: 'hr' },
+  { name: 'Hungary', code: 'hu' },
+  { name: 'Malta', code: 'mt' },
+  { name: 'Serbia', code: 'rs' },
+  { name: 'Albania', code: 'al' },
+  { name: 'Montenegro', code: 'me' },
+  { name: 'Moldova', code: 'md' },
+  { name: 'Sweden', code: 'se' },
+  { name: 'Switzerland', code: 'ch' },
+  // Africa & others with BEOE records
+  { name: 'South Africa', code: 'za' },
+  { name: 'Nigeria', code: 'ng' },
+  { name: 'Cameroon', code: 'cm' },
+  { name: 'Angola', code: 'ao' },
+  { name: 'Gabon', code: 'ga' },
+  { name: 'Mauritius', code: 'mu' },
+  { name: 'Maldives', code: 'mv' },
+  { name: 'Russia', code: 'ru' },
 ]
 
 export const vision = {

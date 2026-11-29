@@ -1,5 +1,20 @@
 [
   {
+    "id": "htv-driver-az",
+    "title": "HTV Driver (Pakistani Licence)",
+    "country": "Azerbaijan",
+    "countryCode": "az",
+    "sector": "Transport",
+    "trade": "Driving",
+    "salary": "USD 1,100",
+    "vacancies": 1,
+    "type": "Company visa",
+    "description": "Heavy Transport Vehicle (HTV) driver for Azerbaijan. Valid Pakistani HTV driving licence required. Experienced HTV operators only.",
+    "closingDate": "2026-12-31",
+    "active": true,
+    "createdAt": "2026-11-29T00:00:00.000Z"
+  },
+  {
     "id": "mech-tech-sa",
     "title": "Mechanical Technician",
     "country": "Saudi Arabia",
