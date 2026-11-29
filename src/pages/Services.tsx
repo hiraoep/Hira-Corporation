@@ -51,7 +51,11 @@ export function Services() {
 
       <section className="py-16 md:py-24">
         <div className="container-site">
-          <SectionHeading eyebrow="Destinations" title="Countries we commonly process" />
+          <SectionHeading
+            eyebrow="Destinations"
+            title="Countries with Pakistani overseas employment pathways"
+            description="Gulf, Europe, Asia, Caucasus and more — destinations reflected in BEOE overseas employment records where Pakistani workers have been placed."
+          />
           <ul className="mt-8 flex flex-wrap gap-3">
             {countries.map((c) => (
               <li
